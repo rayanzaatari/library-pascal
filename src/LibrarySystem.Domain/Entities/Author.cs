@@ -1,6 +1,4 @@
-﻿using System.Threading.Channels;
-
-namespace LibrarySystem.Domain.Entities;
+﻿namespace LibrarySystem.Domain.Entities;
 
 public class Author
 {

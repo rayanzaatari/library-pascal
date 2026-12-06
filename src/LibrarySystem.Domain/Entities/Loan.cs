@@ -7,11 +7,15 @@ public class Loan
     private Loan() { }
 
     public Loan(int bookId, string borrowerId, DateTime nowUtc, int loanDays)
-    {
+    { 
+        if (loanDays <= 0) throw new DomainException("Loan_InvalidDays");
+        if (string.IsNullOrWhiteSpace(borrowerId)) throw new DomainException("Loan_InvalidBorrower");
+
         BookId = bookId;
         BorrowerId = borrowerId;
         BorrowedAtUtc = nowUtc;
         DueAtUtc = nowUtc.AddDays(loanDays);
+       
     }
 
     public int Id { get; private set; }
