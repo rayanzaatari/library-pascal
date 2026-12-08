@@ -13,7 +13,7 @@ public class BookConfiguration : IEntityTypeConfiguration<Book>
         builder.Property(b => b.Title).HasMaxLength(200).IsRequired();
         builder.Property(b => b.RowVersion).IsRowVersion();
         builder.HasOne(b => b.Author).WithMany(a => a.Books).HasForeignKey(b => b.AuthorId)
-               .OnDelete(DeleteBehavior.Restrict);
+       .OnDelete(DeleteBehavior.Restrict);
         builder.HasOne(b => b.Category).WithMany(c => c.Books).HasForeignKey(b => b.CategoryId)
                .OnDelete(DeleteBehavior.Restrict);
         builder.ToTable(t => t.HasCheckConstraint(
