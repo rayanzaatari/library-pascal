@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Domain.Entities;
+using LibrarySystem.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,6 +11,8 @@ public class LoanConfiguration : IEntityTypeConfiguration<Loan>
     {
         builder.Property(l => l.BorrowerId).HasMaxLength(450).IsRequired();
         builder.HasOne(l => l.Book).WithMany().HasForeignKey(l => l.BookId)
+               .OnDelete(DeleteBehavior.Restrict);
+        builder.HasOne<ApplicationUser>().WithMany().HasForeignKey(l => l.BorrowerId)
                .OnDelete(DeleteBehavior.Restrict);
     }
 }
