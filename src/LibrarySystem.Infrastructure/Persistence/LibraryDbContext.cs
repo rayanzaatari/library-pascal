@@ -1,10 +1,12 @@
 ﻿using LibrarySystem.Domain.Entities;
+using LibrarySystem.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibrarySystem.Infrastructure.Persistence;
 
 public class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
-    : DbContext(options)
+    : IdentityDbContext<ApplicationUser>(options)
 {
     public DbSet<Book> Books => Set<Book>();
     public DbSet<Author> Authors => Set<Author>();
