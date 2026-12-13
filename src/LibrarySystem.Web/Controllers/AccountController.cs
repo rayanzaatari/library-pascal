@@ -4,12 +4,14 @@ using LibrarySystem.Web.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Localization;
 
 namespace LibrarySystem.Web.Controllers;
 
 public class AccountController(
     UserManager<ApplicationUser> users,
-    SignInManager<ApplicationUser> signIn) : Controller
+    SignInManager<ApplicationUser> signIn,
+    IStringLocalizer<SharedResource> localizer) : Controller
 {
     [HttpGet, AllowAnonymous]
     public IActionResult Register() => View();
@@ -56,7 +58,7 @@ public class AccountController(
         if (result.Succeeded)
             return Url.IsLocalUrl(returnUrl) ? Redirect(returnUrl) : RedirectToAction("Index", "Home");
 
-        ModelState.AddModelError(string.Empty, "Invalid email or password.");
+        ModelState.AddModelError(string.Empty, localizer["Account_InvalidLogin"]);
         return View(model);
     }
 
