@@ -1,3 +1,4 @@
+using LibrarySystem.Web;
 using LibrarySystem.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using LibrarySystem.Infrastructure.Persistence;
@@ -7,7 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(o => o.ResourcesPath = "Resources");
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(o =>
+        o.DataAnnotationLocalizerProvider = (_, factory) => factory.Create(typeof(SharedResource)));
 builder.Services.AddDbContext<LibraryDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDb")));
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -32,6 +37,12 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+string[] cultures = ["en-US", "ar-LB", "fr-FR"];
+app.UseRequestLocalization(new RequestLocalizationOptions()
+    .SetDefaultCulture(cultures[0])
+    .AddSupportedCultures(cultures)
+    .AddSupportedUICultures(cultures));
 
 app.UseHttpsRedirection();
 app.UseRouting();

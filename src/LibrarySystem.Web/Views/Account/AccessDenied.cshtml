@@ -1,7 +1,7 @@
 ﻿@{
-    ViewData["Title"] = "Access denied";
+    ViewData["Title"] = L["Account_AccessDeniedTitle"];
 }
 
-<h1 class="text-danger">Access denied</h1>
-<p>You do not have permission to open this page.</p>
-<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Back to home</a>
+<h1 class="text-danger">@L["Account_AccessDeniedTitle"]</h1>
+<p>@L["Account_AccessDeniedText"]</p>
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">@L["Common_BackToHome"]</a>
