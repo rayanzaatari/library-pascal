@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Nav_Home" xml:space="preserve"><value>الرئيسية</value></data>
+	<data name="Nav_Books" xml:space="preserve"><value>الكتب</value></data>
+	<data name="Nav_Privacy" xml:space="preserve"><value>الخصوصية</value></data>
+	<data name="Nav_Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+	<data name="Nav_Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+	<data name="Nav_Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+	<data name="Nav_Hello" xml:space="preserve"><value>مرحبًا، {0}</value></data>
+	<data name="Nav_Language" xml:space="preserve"><value>اللغة</value></data>
+	<data name="Account_RegisterTitle" xml:space="preserve"><value>إنشاء حساب</value></data>
+	<data name="Account_LoginTitle" xml:space="preserve"><value>تسجيل الدخول</value></data>
+	<data name="Account_FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+	<data name="Account_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+	<data name="Account_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+	<data name="Account_ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+	<data name="Account_RememberMe" xml:space="preserve"><value>تذكرني</value></data>
+	<data name="Account_NoAccount" xml:space="preserve"><value>ليس لديك حساب؟</value></data>
+	<data name="Account_InvalidLogin" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+	<data name="Account_AccessDeniedTitle" xml:space="preserve"><value>تم رفض الوصول</value></data>
+	<data name="Account_AccessDeniedText" xml:space="preserve"><value>ليس لديك إذن لفتح هذه الصفحة.</value></data>
+	<data name="Common_BackToHome" xml:space="preserve"><value>العودة إلى الرئيسية</value></data>
+	<data name="Validation_Required" xml:space="preserve"><value>حقل {0} مطلوب.</value></data>
+	<data name="Validation_Email" xml:space="preserve"><value>{0} ليس عنوان بريد إلكتروني صالحًا.</value></data>
+	<data name="Validation_Compare" xml:space="preserve"><value>{0} و{1} غير متطابقين.</value></data>
+	<data name="Validation_MaxLength" xml:space="preserve"><value>يجب ألا يزيد {0} عن {1} حرفًا.</value></data>
+	<data name="Home_Welcome" xml:space="preserve"><value>مرحبًا بك</value></data>
+	<data name="Home_Intro" xml:space="preserve"><value>إدارة الكتب والمؤلفين والفئات والإعارات.</value></data>
+	<data name="Privacy_Text" xml:space="preserve"><value>معلومات الخصوصية لنظام المكتبة.</value></data>
+	<data name="Error_Title" xml:space="preserve"><value>خطأ</value></data>
+	<data name="Error_Message" xml:space="preserve"><value>حدث خطأ أثناء معالجة طلبك.</value></data>
+	<data name="Error_RequestId" xml:space="preserve"><value>معرّف الطلب:</value></data>
+	<data name="Nav_ToggleNavigation" xml:space="preserve"><value>تبديل التنقل</value></data>
+	<data name="Nav_Authors" xml:space="preserve"><value>المؤلفون</value></data>
+	<data name="Nav_Categories" xml:space="preserve"><value>الفئات</value></data>
+	<data name="Nav_Stock" xml:space="preserve"><value>المخزون</value></data>
+	<data name="Nav_Loans" xml:space="preserve"><value>الإعارات</value></data>
+	<data name="Nav_MyLoans" xml:space="preserve"><value>إعاراتي</value></data>
+	<data name="Nav_Users" xml:space="preserve"><value>المستخدمون</value></data>
+	<data name="Field_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+</data>
+
+	<data name="Field_Password" xml:space="preserve">
+    <value>كلمة المرور</value>
+</data>
+
+	<data name="Field_RememberMe" xml:space="preserve">
+    <value>تذكرني</value>
+</data>
+	<data name="Field_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+</data>
+
+	<data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>تأكيد كلمة المرور</value>
+</data>
+</root>

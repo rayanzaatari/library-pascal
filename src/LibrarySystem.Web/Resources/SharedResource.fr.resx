@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="Nav_Home" xml:space="preserve"><value>Accueil</value></data>
+	<data name="Nav_Books" xml:space="preserve"><value>Livres</value></data>
+	<data name="Nav_Privacy" xml:space="preserve"><value>Confidentialité</value></data>
+	<data name="Nav_Register" xml:space="preserve"><value>S'inscrire</value></data>
+	<data name="Nav_Login" xml:space="preserve"><value>Se connecter</value></data>
+	<data name="Nav_Logout" xml:space="preserve"><value>Se déconnecter</value></data>
+	<data name="Nav_Hello" xml:space="preserve"><value>Bonjour, {0}</value></data>
+	<data name="Nav_Language" xml:space="preserve"><value>Langue</value></data>
+	<data name="Account_RegisterTitle" xml:space="preserve"><value>Inscription</value></data>
+	<data name="Account_LoginTitle" xml:space="preserve"><value>Connexion</value></data>
+	<data name="Account_FullName" xml:space="preserve"><value>Nom complet</value></data>
+	<data name="Account_Email" xml:space="preserve"><value>E-mail</value></data>
+	<data name="Account_Password" xml:space="preserve"><value>Mot de passe</value></data>
+	<data name="Account_ConfirmPassword" xml:space="preserve"><value>Confirmer le mot de passe</value></data>
+	<data name="Account_RememberMe" xml:space="preserve"><value>Se souvenir de moi</value></data>
+	<data name="Account_NoAccount" xml:space="preserve"><value>Pas de compte ?</value></data>
+	<data name="Account_InvalidLogin" xml:space="preserve"><value>E-mail ou mot de passe invalide.</value></data>
+	<data name="Account_AccessDeniedTitle" xml:space="preserve"><value>Accès refusé</value></data>
+	<data name="Account_AccessDeniedText" xml:space="preserve"><value>Vous n'avez pas l'autorisation d'ouvrir cette page.</value></data>
+	<data name="Common_BackToHome" xml:space="preserve"><value>Retour à l'accueil</value></data>
+	<data name="Validation_Required" xml:space="preserve"><value>Le champ {0} est obligatoire.</value></data>
+	<data name="Validation_Email" xml:space="preserve"><value>{0} n'est pas une adresse e-mail valide.</value></data>
+	<data name="Validation_Compare" xml:space="preserve"><value>{0} et {1} ne correspondent pas.</value></data>
+	<data name="Validation_MaxLength" xml:space="preserve"><value>{0} doit contenir au plus {1} caractères.</value></data>
+	<data name="Home_Welcome" xml:space="preserve"><value>Bienvenue</value></data>
+	<data name="Home_Intro" xml:space="preserve"><value>Gérez les livres, les auteurs, les catégories et les emprunts.</value></data>
+	<data name="Privacy_Text" xml:space="preserve"><value>Informations de confidentialité du système de bibliothèque.</value></data>
+	<data name="Error_Title" xml:space="preserve"><value>Erreur</value></data>
+	<data name="Error_Message" xml:space="preserve"><value>Une erreur s'est produite lors du traitement de votre demande.</value></data>
+	<data name="Error_RequestId" xml:space="preserve"><value>ID de la requête :</value></data>
+	<data name="Nav_ToggleNavigation" xml:space="preserve"><value>Afficher ou masquer la navigation</value></data>
+	<data name="Nav_Authors" xml:space="preserve"><value>Auteurs</value></data>
+	<data name="Nav_Categories" xml:space="preserve"><value>Catégories</value></data>
+	<data name="Nav_Stock" xml:space="preserve"><value>Stock</value></data>
+	<data name="Nav_Loans" xml:space="preserve"><value>Emprunts</value></data>
+	<data name="Nav_MyLoans" xml:space="preserve"><value>Mes emprunts</value></data>
+	<data name="Nav_Users" xml:space="preserve"><value>Utilisateurs</value></data>
+	<data name="Field_Email" xml:space="preserve">
+    <value>E-mail</value>
+</data>
+
+	<data name="Field_Password" xml:space="preserve">
+    <value>Mot de passe</value>
+</data>
+
+	<data name="Field_RememberMe" xml:space="preserve">
+    <value>Se souvenir de moi</value>
+</data>
+	<data name="Field_FullName" xml:space="preserve">
+    <value>Nom complet</value>
+</data>
+
+	<data name="Field_ConfirmPassword" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+</data>
+</root>
