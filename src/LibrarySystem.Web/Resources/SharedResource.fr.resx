@@ -67,4 +67,26 @@
 	<data name="Field_ConfirmPassword" xml:space="preserve">
     <value>Confirmer le mot de passe</value>
 </data>
+	<data name="Common_Create" xml:space="preserve"><value>Créer</value></data>
+	<data name="Common_Edit" xml:space="preserve"><value>Modifier</value></data>
+	<data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>Enregistrer</value></data>
+	<data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
+	<data name="Common_Actions" xml:space="preserve"><value>Actions</value></data>
+	<data name="Common_ConfirmDelete" xml:space="preserve"><value>Voulez-vous vraiment supprimer cet élément ?</value></data>
+	<data name="Common_NoItems" xml:space="preserve"><value>Rien à afficher pour le moment.</value></data>
+	<data name="Common_Saved" xml:space="preserve"><value>Enregistré.</value></data>
+	<data name="Common_Deleted" xml:space="preserve"><value>Supprimé.</value></data>
+	<data name="Author_FullName" xml:space="preserve"><value>Nom complet</value></data>
+	<data name="Author_CreateTitle" xml:space="preserve"><value>Nouvel auteur</value></data>
+	<data name="Author_EditTitle" xml:space="preserve"><value>Modifier l'auteur</value></data>
+	<data name="Author_NameRequired" xml:space="preserve"><value>Le nom de l'auteur est obligatoire.</value></data>
+	<data name="Author_NotFound" xml:space="preserve"><value>Auteur introuvable.</value></data>
+	<data name="Author_HasBooks" xml:space="preserve"><value>Cet auteur a des livres et ne peut pas être supprimé.</value></data>
+	<data name="Category_Name" xml:space="preserve"><value>Nom</value></data>
+	<data name="Category_CreateTitle" xml:space="preserve"><value>Nouvelle catégorie</value></data>
+	<data name="Category_EditTitle" xml:space="preserve"><value>Modifier la catégorie</value></data>
+	<data name="Category_NameRequired" xml:space="preserve"><value>Le nom de la catégorie est obligatoire.</value></data>
+	<data name="Category_NotFound" xml:space="preserve"><value>Catégorie introuvable.</value></data>
+	<data name="Category_HasBooks" xml:space="preserve"><value>Cette catégorie contient des livres et ne peut pas être supprimée.</value></data>
 </root>

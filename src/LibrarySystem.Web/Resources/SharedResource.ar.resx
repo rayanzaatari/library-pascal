@@ -67,4 +67,26 @@
 	<data name="Field_ConfirmPassword" xml:space="preserve">
     <value>تأكيد كلمة المرور</value>
 </data>
+	<data name="Common_Create" xml:space="preserve"><value>إضافة</value></data>
+	<data name="Common_Edit" xml:space="preserve"><value>تعديل</value></data>
+	<data name="Common_Delete" xml:space="preserve"><value>حذف</value></data>
+	<data name="Common_Save" xml:space="preserve"><value>حفظ</value></data>
+	<data name="Common_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+	<data name="Common_Actions" xml:space="preserve"><value>الإجراءات</value></data>
+	<data name="Common_ConfirmDelete" xml:space="preserve"><value>هل أنت متأكد أنك تريد حذف هذا العنصر؟</value></data>
+	<data name="Common_NoItems" xml:space="preserve"><value>لا توجد عناصر بعد.</value></data>
+	<data name="Common_Saved" xml:space="preserve"><value>تم الحفظ.</value></data>
+	<data name="Common_Deleted" xml:space="preserve"><value>تم الحذف.</value></data>
+	<data name="Author_FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+	<data name="Author_CreateTitle" xml:space="preserve"><value>مؤلف جديد</value></data>
+	<data name="Author_EditTitle" xml:space="preserve"><value>تعديل المؤلف</value></data>
+	<data name="Author_NameRequired" xml:space="preserve"><value>اسم المؤلف مطلوب.</value></data>
+	<data name="Author_NotFound" xml:space="preserve"><value>لم يتم العثور على المؤلف.</value></data>
+	<data name="Author_HasBooks" xml:space="preserve"><value>لا يمكن حذف هذا المؤلف لأن لديه كتبًا.</value></data>
+	<data name="Category_Name" xml:space="preserve"><value>الاسم</value></data>
+	<data name="Category_CreateTitle" xml:space="preserve"><value>فئة جديدة</value></data>
+	<data name="Category_EditTitle" xml:space="preserve"><value>تعديل الفئة</value></data>
+	<data name="Category_NameRequired" xml:space="preserve"><value>اسم الفئة مطلوب.</value></data>
+	<data name="Category_NotFound" xml:space="preserve"><value>لم يتم العثور على الفئة.</value></data>
+	<data name="Category_HasBooks" xml:space="preserve"><value>لا يمكن حذف هذه الفئة لأنها تحتوي على كتب.</value></data>
 </root>
