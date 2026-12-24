@@ -1,16 +1,19 @@
 ﻿@using Microsoft.AspNetCore.Mvc.Localization
 @inject IHtmlLocalizer<LibrarySystem.Web.SharedResource> L
 @using LibrarySystem.Domain.Constants
+
 @{
     var isAdmin = User.IsInRole(AppRoles.Admin);
     var isStaff = isAdmin || User.IsInRole(AppRoles.Librarian);
     var isBorrower = User.IsInRole(AppRoles.Borrower);
 }
-@if (User.Identity?.IsAuthenticated == true)
+
+@* @if (User.Identity?.IsAuthenticated == true)
 {
     <li class="nav-item">
         <a class="nav-link text-dark" asp-controller="Books" asp-action="Index">@L["Nav_Books"]</a>
     </li>
+
     @if (isStaff)
     {
         <li class="nav-item">
@@ -26,12 +29,14 @@
             <a class="nav-link text-dark" asp-controller="Loans" asp-action="Index">@L["Nav_Loans"]</a>
         </li>
     }
+
     @if (isBorrower)
     {
         <li class="nav-item">
             <a class="nav-link text-dark" asp-controller="Loans" asp-action="Mine">@L["Nav_MyLoans"]</a>
         </li>
     }
+
     @if (isAdmin)
     {
         <li class="nav-item">
@@ -39,3 +44,4 @@
         </li>
     }
 }
+*@
