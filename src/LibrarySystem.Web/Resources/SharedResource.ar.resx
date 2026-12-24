@@ -148,4 +148,7 @@
 	<data name="Validation_PasswordMismatch" xml:space="preserve">
     <value>كلمتا المرور غير متطابقتين.</value>
 </data>
+	<data name="Role_Admin" xml:space="preserve"><value>مدير</value></data>
+	<data name="Role_Librarian" xml:space="preserve"><value>أمين مكتبة</value></data>
+	<data name="Role_Borrower" xml:space="preserve"><value>مستعير</value></data>
 </root>

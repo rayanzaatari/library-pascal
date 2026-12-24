@@ -148,4 +148,7 @@
 	<data name="Validation_PasswordMismatch" xml:space="preserve">
     <value>Les mots de passe ne correspondent pas.</value>
 </data>
+	<data name="Role_Admin" xml:space="preserve"><value>Administrateur</value></data>
+	<data name="Role_Librarian" xml:space="preserve"><value>Bibliothécaire</value></data>
+	<data name="Role_Borrower" xml:space="preserve"><value>Emprunteur</value></data>
 </root>
