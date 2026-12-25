@@ -1,3 +1,9 @@
+using LibrarySystem.Application.Abstractions;
+using LibrarySystem.Application.Authors;
+using LibrarySystem.Application.Categories;
+using LibrarySystem.Infrastructure.Persistence.Repositories;
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
 using LibrarySystem.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using LibrarySystem.Infrastructure.Persistence;
@@ -7,7 +13,33 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 // Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddLocalization(options =>
+{
+    options.ResourcesPath = "Resources";
+});
+var supportedCultures = new[]
+{
+    new CultureInfo("en"),
+    new CultureInfo("ar"),
+    new CultureInfo("fr")
+};
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("en");
+
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+});
+
+
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider =
+            (type, factory) => factory.Create(typeof(LibrarySystem.Web.SharedResource));
+    });
 builder.Services.AddDbContext<LibraryDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("LibraryDb")));
 builder.Services
     .AddIdentity<ApplicationUser, IdentityRole>(options =>
@@ -17,6 +49,12 @@ builder.Services
     })
     .AddEntityFrameworkStores<LibraryDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<LibraryDbContext>());
+builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -34,6 +72,9 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseRequestLocalization();
+
 app.UseRouting();
 
 app.UseAuthentication();

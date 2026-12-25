@@ -1,34 +1,42 @@
 ﻿@model LoginViewModel
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<LibrarySystem.Web.SharedResource> L
 @{
-    ViewData["Title"] = "Login";
+    ViewData["Title"] = L["Nav_Login"].Value;
 }
 
-<h1>Login</h1>
+<h1>@L["Nav_Login"]</h1>
 
-<div class="row">
-    <div class="col-md-4">
+<div class="account-form">
         <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-3">
-                <label asp-for="Email" class="form-label"></label>
-                <input asp-for="Email" class="form-control" />
+            <label asp-for="Email" class="form-label">@L["Field_Email"]</label>
+            <input asp-for="Email" class="form-control js-autofocus"/>
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
             <div class="mb-3">
-                <label asp-for="Password" class="form-label"></label>
+            <label asp-for="Password" class="form-label">@L["Field_Password"]</label>
                 <input asp-for="Password" class="form-control" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
             <div class="form-check mb-3">
                 <input asp-for="RememberMe" class="form-check-input" />
-                <label asp-for="RememberMe" class="form-check-label"></label>
+            <label asp-for="RememberMe" class="form-check-label">@L["Field_RememberMe"]</label>
             </div>
-            <button type="submit" class="btn btn-primary">Login</button>
+        <button type="submit" class="btn btn-primary">@L["Nav_Login"]</button>
         </form>
-        <p class="mt-3">No account? <a asp-action="Register">Register</a></p>
+    <p class="mt-3">
+        @L["Account_NoAccount"]
+        <a asp-action="Register">@L["Nav_Register"]</a>
+    </p>
     </div>
-</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/account.css" asp-append-version="true" />
+}
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pages/account.js" asp-append-version="true"></script>
 }
