@@ -1,14 +1,27 @@
-﻿@using Microsoft.AspNetCore.Mvc.Localization
-@inject IHtmlLocalizer<LibrarySystem.Web.SharedResource> L
+﻿@using LibrarySystem.Domain.Constants
 @using LibrarySystem.Infrastructure.Identity
 @using Microsoft.AspNetCore.Identity
 @inject SignInManager<ApplicationUser> SignInManager
 
-<ul class="navbar-nav">
+<ul class="navbar-nav align-items-center">
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            <span class="nav-link text-dark">@L["Nav_Hello"], @User.Identity?.Name</span>
+            <span class="nav-link text-dark">@L["Nav_Hello", User.Identity?.Name ?? string.Empty]</span>
+        </li>
+        <li class="nav-item">
+            @if (User.IsInRole(AppRoles.Admin))
+            {
+                <span class="badge bg-danger">@L["Role_Admin"]</span>
+            }
+            else if (User.IsInRole(AppRoles.Librarian))
+            {
+                <span class="badge bg-primary">@L["Role_Librarian"]</span>
+            }
+            else if (User.IsInRole(AppRoles.Borrower))
+            {
+                <span class="badge bg-secondary">@L["Role_Borrower"]</span>
+            }
         </li>
         <li class="nav-item">
             <form asp-controller="Account" asp-action="Logout" method="post">
@@ -20,7 +33,6 @@
     {
         <li class="nav-item">
             <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">@L["Nav_Register"]</a>
-
         </li>
         <li class="nav-item">
             <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">@L["Nav_Login"]</a>

@@ -1,41 +1,83 @@
-﻿@using Microsoft.AspNetCore.Mvc.Localization
-@inject IHtmlLocalizer<LibrarySystem.Web.SharedResource> L
-@using LibrarySystem.Domain.Constants
+﻿@using LibrarySystem.Domain.Constants
+
 @{
     var isAdmin = User.IsInRole(AppRoles.Admin);
-    var isStaff = isAdmin || User.IsInRole(AppRoles.Librarian);
+    var isLibrarian = User.IsInRole(AppRoles.Librarian);
     var isBorrower = User.IsInRole(AppRoles.Borrower);
 }
+
+<li class="nav-item">
+    <a class="nav-link text-dark"
+       asp-area=""
+       asp-controller="Home"
+       asp-action="Index">@L["Nav_Home"]</a>
+</li>
+
+<li class="nav-item">
+    <a class="nav-link text-dark"
+       asp-area=""
+       asp-controller="Home"
+       asp-action="Privacy">@L["Nav_Privacy"]</a>
+</li>
+
 @if (User.Identity?.IsAuthenticated == true)
 {
+    @* Enable Books when BooksController exists.
     <li class="nav-item">
-        <a class="nav-link text-dark" asp-controller="Books" asp-action="Index">@L["Nav_Books"]</a>
+        <a class="nav-link text-dark"
+           asp-controller="Books"
+           asp-action="Index">@L["Nav_Books"]</a>
     </li>
-    @if (isStaff)
-    {
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Authors" asp-action="Index">@L["Nav_Authors"]</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Categories" asp-action="Index">@L["Nav_Categories"]</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Stock" asp-action="Index">@L["Nav_Stock"]</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Loans" asp-action="Index">@L["Nav_Loans"]</a>
-        </li>
-    }
-    @if (isBorrower)
-    {
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Loans" asp-action="Mine">@L["Nav_MyLoans"]</a>
-        </li>
-    }
-    @if (isAdmin)
-    {
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-controller="Users" asp-action="Index">@L["Nav_Users"]</a>
-        </li>
-    }
+    *@
+}
+
+@if (isAdmin || isLibrarian)
+{
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Authors"
+           asp-action="Index">@L["Nav_Authors"]</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Categories"
+           asp-action="Index">@L["Nav_Categories"]</a>
+    </li>
+
+    @* Enable Stock and Loans when their controllers exist.
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Stock"
+           asp-action="Index">@L["Nav_Stock"]</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Loans"
+           asp-action="Index">@L["Nav_Loans"]</a>
+    </li>
+    *@
+}
+
+@if (isBorrower)
+{
+    @* Enable My Loans when LoansController.Mine exists.
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Loans"
+           asp-action="Mine">@L["Nav_MyLoans"]</a>
+    </li>
+    *@
+}
+
+@if (isAdmin)
+{
+    @* Enable Users when UsersController exists.
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Users"
+           asp-action="Index">@L["Nav_Users"]</a>
+    </li>
+    *@
 }

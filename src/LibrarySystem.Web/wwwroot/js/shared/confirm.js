@@ -1,7 +1,13 @@
-﻿document.querySelectorAll("form.js-confirm").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-        if (!window.confirm(form.dataset.confirmMessage)) {
-            event.preventDefault();
-        }
-    });
+document.addEventListener("submit", function (event) {
+    const form = event.target.closest("form.js-confirm");
+
+    if (!form) {
+        return;
+    }
+
+    const message = form.dataset.confirmMessage || "Are you sure?";
+
+    if (!window.confirm(message)) {
+        event.preventDefault();
+    }
 });
