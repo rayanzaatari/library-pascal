@@ -1,0 +1,80 @@
+﻿@using LibrarySystem.Application.Books
+@using LibrarySystem.Domain.Constants
+@model BookDetails
+
+@{
+    ViewData["Title"] = "Book Details";
+
+    var canManage = User.IsInRole(AppRoles.Admin)
+                 || User.IsInRole(AppRoles.Librarian);
+}
+
+<h1>Book Details</h1>
+
+<hr />
+
+<div class="card">
+    <div class="card-body">
+
+        <h3 class="card-title">@Model.Title</h3>
+
+        <dl class="row mt-4">
+
+            <dt class="col-sm-3">ISBN</dt>
+            <dd class="col-sm-9">@Model.Isbn</dd>
+
+            <dt class="col-sm-3">Title</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">Author</dt>
+            <dd class="col-sm-9">@Model.AuthorName</dd>
+
+            <dt class="col-sm-3">Category</dt>
+            <dd class="col-sm-9">@Model.CategoryName</dd>
+
+            <dt class="col-sm-3">Total Copies</dt>
+            <dd class="col-sm-9">@Model.TotalCopies</dd>
+
+            <dt class="col-sm-3">Available Copies</dt>
+            <dd class="col-sm-9">
+                @Model.AvailableCopies
+            </dd>
+
+            <dt class="col-sm-3">Availability</dt>
+            <dd class="col-sm-9">
+
+                @if (Model.AvailableCopies > 0)
+                {
+                    <span class="badge bg-success">
+                        Available
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-danger">
+                        Not Available
+                    </span>
+                }
+
+            </dd>
+
+        </dl>
+
+        <hr />
+
+        @if (canManage)
+        {
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-primary">
+                @L["Common_Edit"]
+            </a>
+        }
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+            Back to Books
+        </a>
+
+    </div>
+</div>

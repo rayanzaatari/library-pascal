@@ -175,5 +175,7 @@
 	<data name="Role_Admin" xml:space="preserve"><value>Admin</value></data>
 	<data name="Role_Librarian" xml:space="preserve"><value>Librarian</value></data>
 	<data name="Role_Borrower" xml:space="preserve"><value>Borrower</value></data>
-
+	<data name="Book_DuplicateIsbn" xml:space="preserve">
+    <value>A book with this ISBN already exists.</value>
+</data>
 </root>

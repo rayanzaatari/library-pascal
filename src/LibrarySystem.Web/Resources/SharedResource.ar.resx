@@ -175,5 +175,7 @@
 	<data name="Role_Admin" xml:space="preserve"><value>مدير</value></data>
 	<data name="Role_Librarian" xml:space="preserve"><value>أمين مكتبة</value></data>
 	<data name="Role_Borrower" xml:space="preserve"><value>مستعير</value></data>
-
+	<data name="Book_DuplicateIsbn" xml:space="preserve">
+    <value>يوجد كتاب بهذا الرقم الدولي بالفعل.</value>
+</data>
 </root>

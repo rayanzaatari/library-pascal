@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Abstractions;
 using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Categories;
@@ -50,11 +51,23 @@ builder.Services
     .AddEntityFrameworkStores<LibraryDbContext>()
     .AddDefaultTokenProviders();
 
+// Repositories
 builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
-builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<LibraryDbContext>());
+builder.Services.AddScoped<IBookRepository, BookRepository>();
+builder.Services.AddScoped<IStockMovementRepository, StockMovementRepository>();
+
+// Unit of Work
+builder.Services.AddScoped<IUnitOfWork>(
+    sp => sp.GetRequiredService<LibraryDbContext>());
+
+// Services
 builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<IBookService, BookService>();
+
+// Time provider
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

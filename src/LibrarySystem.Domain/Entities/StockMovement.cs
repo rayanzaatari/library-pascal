@@ -15,6 +15,12 @@ public class StockMovement
         CreatedByUserId = createdByUserId;
         CreatedAtUtc = nowUtc;
     }
+    public StockMovement(Book book, int quantity, string reason, string createdByUserId, DateTime nowUtc)
+    : this(0, quantity, reason, createdByUserId, nowUtc)
+    {
+        ArgumentNullException.ThrowIfNull(book);
+        Book = book;
+    }
 
     public int Id { get; private set; }
     public int BookId { get; private set; }

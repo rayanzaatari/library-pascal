@@ -27,6 +27,15 @@ public class Book
     public int AvailableCopies { get; private set; }
     public byte[] RowVersion { get; private set; } = [];
 
+    public void UpdateDetails(string isbn, string title, int authorId, int categoryId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(isbn);
+        ArgumentException.ThrowIfNullOrWhiteSpace(title);
+        Isbn = isbn.Trim();
+        Title = title.Trim();
+        AuthorId = authorId;
+        CategoryId = categoryId;
+    }
     public void AddCopies(int quantity)
     {
         EnsurePositive(quantity);
