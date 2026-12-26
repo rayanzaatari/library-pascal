@@ -1,0 +1,70 @@
+﻿@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<LibrarySystem.Web.SharedResource> L
+@model LibrarySystem.Web.ViewModels.CreateLibrarianViewModel
+
+@{
+    ViewData["Title"] = L["Users_CreateLibrarian"];
+}
+
+<h1>@L["Users_CreateLibrarian"]</h1>
+
+<hr />
+
+<div class="account-form">
+    <form asp-action="CreateLibrarian" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="FullName" class="form-label">
+                @L["Users_FullName"]
+            </label>
+            <input asp-for="FullName" class="form-control" />
+            <span asp-validation-for="FullName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">
+                @L["Users_Email"]
+            </label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Password" class="form-label">
+                @L["Account_Password"]
+            </label>
+            <input asp-for="Password" class="form-control" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ConfirmPassword" class="form-label">
+                @L["Account_ConfirmPassword"]
+            </label>
+            <input asp-for="ConfirmPassword" class="form-control" />
+            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            @L["Users_CreateLibrarian"]
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            @L["Users_BackToUsers"]
+        </a>
+    </form>
+</div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/pages/account.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

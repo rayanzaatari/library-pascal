@@ -49,14 +49,38 @@ public class AccountController(
     [HttpPost, AllowAnonymous, ValidateAntiForgeryToken]
     public async Task<IActionResult> Login(LoginViewModel model, string? returnUrl = null)
     {
-        if (!ModelState.IsValid) return View(model);
+        if (!ModelState.IsValid)
+            return View(model);
+
+        var user = await users.FindByEmailAsync(model.Email);
+
+        // Prevent deactivated users from signing in.
+        if (user == null || !user.IsActive)
+        {
+            ModelState.AddModelError(
+                string.Empty,
+                "Invalid email or password.");
+
+            return View(model);
+        }
 
         var result = await signIn.PasswordSignInAsync(
-            model.Email, model.Password, model.RememberMe, lockoutOnFailure: false);
-        if (result.Succeeded)
-            return Url.IsLocalUrl(returnUrl) ? Redirect(returnUrl) : RedirectToAction("Index", "Home");
+            user,
+            model.Password,
+            model.RememberMe,
+            lockoutOnFailure: false);
 
-        ModelState.AddModelError(string.Empty, "Invalid email or password.");
+        if (result.Succeeded)
+        {
+            return Url.IsLocalUrl(returnUrl)
+                ? Redirect(returnUrl)
+                : RedirectToAction("Index", "Home");
+        }
+
+        ModelState.AddModelError(
+            string.Empty,
+            "Invalid email or password.");
+
         return View(model);
     }
 
