@@ -1,0 +1,42 @@
+﻿@model List<AuthorViewModel>
+@{
+    ViewData["Title"] = L["Nav_Authors"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">@L["Nav_Authors"]</h1>
+    <a asp-action="Create" class="btn btn-primary">@L["Common_Create"]</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>@L["Common_NoItems"]</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@L["Author_FullName"]</th>
+                <th>@L["Common_Actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var author in Model)
+            {
+                <tr>
+                    <td>@author.FullName</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@author.Id" class="btn btn-sm btn-outline-secondary">@L["Common_Edit"]</a>
+                            <form asp-action="Delete" asp-route-id="@author.Id" method="post"
+                                  class="js-confirm" data-confirm-message="@L["Common_ConfirmDelete"]">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">@L["Common_Delete"]</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

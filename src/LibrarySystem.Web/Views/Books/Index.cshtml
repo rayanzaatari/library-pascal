@@ -1,0 +1,99 @@
+﻿@using LibrarySystem.Application.Books
+@model IReadOnlyList<BookListItem>
+@using LibrarySystem.Domain.Constants
+
+@{
+    ViewData["Title"] = L["Nav_Books"];
+    var canManage = User.IsInRole(AppRoles.Admin)
+                 || User.IsInRole(AppRoles.Librarian);
+}
+
+<h1>@L["Nav_Books"]</h1>
+
+@if (canManage)
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        @L["Common_Create"]
+    </a>
+}
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text"
+               name="term"
+               value="@ViewBag.Term"
+               class="form-control"
+               placeholder="Search by title, author or ISBN" />
+    </div>
+
+    <div class="col-md-4">
+        <select name="categoryId" class="form-select">
+            <option value="">All categories</option>
+
+            @foreach (var category in ViewBag.Categories)
+            {
+                if (ViewBag.CategoryId == category.Id)
+                {
+                    <option value="@category.Id" selected>
+                        @category.Name
+                    </option>
+                }
+                else
+                {
+                    <option value="@category.Id">
+                        @category.Name
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ISBN</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Available</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Isbn</td>
+                <td>@book.Title</td>
+                <td>@book.AuthorName</td>
+                <td>@book.CategoryName</td>
+                <td>@book.AvailableCopies / @book.TotalCopies</td>
+
+                <td>
+                    <a asp-action="Details"
+                       asp-route-id="@book.Id"
+                       class="btn btn-sm btn-outline-primary">
+                        Details
+                    </a>
+
+                    @if (canManage)
+                    {
+                        <a asp-action="Edit"
+                           asp-route-id="@book.Id"
+                           class="btn btn-sm btn-outline-secondary">
+                            @L["Common_Edit"]
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
