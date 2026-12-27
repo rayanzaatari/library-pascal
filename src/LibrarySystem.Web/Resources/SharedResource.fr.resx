@@ -399,4 +399,68 @@
 	<data name="Stock_Opening" xml:space="preserve">
   <value>Stock initial</value>
 </data>
+	<data name="IssueLoan" xml:space="preserve">
+  <value>Enregistrer un prêt</value>
+</data>
+
+	<data name="SelectBorrower" xml:space="preserve">
+  <value>Sélectionner un emprunteur</value>
+</data>
+
+	<data name="SelectBook" xml:space="preserve">
+  <value>Sélectionner un livre</value>
+</data>
+
+	<data name="Loan_InvalidBorrower" xml:space="preserve">
+  <value>Veuillez sélectionner un emprunteur actif et valide.</value>
+</data>
+
+	<data name="Loan_NoCopies" xml:space="preserve">
+  <value>Aucun exemplaire de ce livre n'est disponible.</value>
+</data>
+
+	<data name="Loan_MaxActiveReached" xml:space="preserve">
+  <value>Cet emprunteur a déjà 3 prêts actifs.</value>
+</data>
+
+	<data name="Loan_AlreadyBorrowed" xml:space="preserve">
+  <value>Cet emprunteur a déjà un prêt actif pour ce livre.</value>
+</data>
+
+	<data name="Book_NotFound" xml:space="preserve">
+  <value>Livre introuvable.</value>
+</data>
+
+	<data name="Loan_IssuedSuccessfully" xml:space="preserve">
+  <value>Prêt enregistré avec succès.</value>
+</data>
+
+	<data name="AvailableCopiesCount" xml:space="preserve">
+  <value>{0} exemplaires disponibles</value>
+</data>
+	<data name="Loan_SelectBookRequired" xml:space="preserve">
+  <value>Veuillez sélectionner un livre.</value>
+</data>
+	<data name="Loan_SelectBorrowerRequired" xml:space="preserve">
+  <value>Veuillez sélectionner un emprunteur.</value>
+</data>
+	<data name="SearchBooksPlaceholder" xml:space="preserve">
+  <value>Rechercher par titre, auteur ou ISBN</value>
+</data>
+
+	<data name="AllCategories" xml:space="preserve">
+  <value>Toutes les catégories</value>
+</data>
+
+	<data name="Search" xml:space="preserve">
+  <value>Rechercher</value>
+</data>
+
+	<data name="Actions" xml:space="preserve">
+  <value>Actions</value>
+</data>
+
+	<data name="Details" xml:space="preserve">
+  <value>Détails</value>
+</data>
 </root>

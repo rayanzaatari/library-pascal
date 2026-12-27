@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Loans;
 using LibrarySystem.Application.Stock;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Application.Books;
@@ -58,6 +59,8 @@ builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IStockMovementRepository, StockMovementRepository>();
+builder.Services.AddScoped<ILoanRepository, LoanRepository>();
+
 
 // Unit of Work
 builder.Services.AddScoped<IUnitOfWork>(
@@ -69,6 +72,8 @@ builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IStockService, StockService>();
+builder.Services.AddScoped<ILoanService, LoanService>();
+
 
 // Time provider
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
