@@ -295,4 +295,108 @@
 	<data name="User_SecurityStampUpdateFailed" xml:space="preserve">
     <value>تم تحديث الحساب، ولكن تعذر إبطال جلسات تسجيل الدخول.</value>
 </data>
+	<data name="AdjustStock" xml:space="preserve">
+  <value>تعديل المخزون</value>
+</data>
+
+	<data name="Quantity" xml:space="preserve">
+  <value>الكمية</value>
+</data>
+
+	<data name="Reason" xml:space="preserve">
+  <value>السبب</value>
+</data>
+
+	<data name="SaveChanges" xml:space="preserve">
+  <value>حفظ التغييرات</value>
+</data>
+
+	<data name="Cancel" xml:space="preserve">
+  <value>إلغاء</value>
+</data>
+
+	<data name="StockUpdatedSuccessfully" xml:space="preserve">
+  <value>تم تحديث المخزون بنجاح.</value>
+</data>
+
+	<data name="QuantityCannotBeZero" xml:space="preserve">
+  <value>لا يمكن أن تكون الكمية صفراً.</value>
+</data>
+
+	<data name="StockQuantityHelp" xml:space="preserve">
+  <value>الأرقام الموجبة تضيف نسخاً، والأرقام السالبة تزيل نسخاً.</value>
+</data>
+	<data name="Stock_NotEnoughAvailable" xml:space="preserve">
+  <value>لا توجد نسخ متاحة كافية.</value>
+</data>
+	<data name="Stock_QuantityMustBePositive" xml:space="preserve">
+  <value>يجب أن تكون الكمية أكبر من صفر.</value>
+</data>
+	<data name="BookDetails" xml:space="preserve">
+  <value>تفاصيل الكتاب</value>
+</data>
+	<data name="Title" xml:space="preserve">
+  <value>العنوان</value>
+</data>
+	<data name="Author" xml:space="preserve">
+  <value>المؤلف</value>
+</data>
+	<data name="Category" xml:space="preserve">
+  <value>الفئة</value>
+</data>
+	<data name="TotalCopies" xml:space="preserve">
+  <value>إجمالي النسخ</value>
+</data>
+	<data name="AvailableCopies" xml:space="preserve">
+  <value>النسخ المتاحة</value>
+</data>
+	<data name="Availability" xml:space="preserve">
+  <value>حالة التوفر</value>
+</data>
+	<data name="Available" xml:space="preserve">
+  <value>متاح</value>
+</data>
+	<data name="NotAvailable" xml:space="preserve">
+  <value>غير متاح</value>
+</data>
+	<data name="BackToBooks" xml:space="preserve">
+  <value>العودة إلى الكتب</value>
+</data>
+	<data name="StockQuantityRange" xml:space="preserve">
+  <value>يجب أن تكون الكمية بين -10000 و10000.</value>
+</data>
+	<data name="StockReasonRequired" xml:space="preserve">
+  <value>السبب مطلوب.</value>
+</data>
+	<data name="StockReasonMaxLength" xml:space="preserve">
+  <value>يجب ألا يتجاوز السبب 500 حرف.</value>
+</data>
+	<data name="EditBook" xml:space="preserve">
+  <value>تعديل الكتاب</value>
+</data>
+	<data name="SelectAuthor" xml:space="preserve">
+  <value>اختر مؤلفًا</value>
+</data>
+
+	<data name="SelectCategory" xml:space="preserve">
+  <value>اختر فئة</value>
+</data>
+	<data name="StockHistory" xml:space="preserve">
+  <value>سجل المخزون</value>
+</data>
+
+	<data name="Date" xml:space="preserve">
+  <value>التاريخ</value>
+</data>
+
+	<data name="ChangedBy" xml:space="preserve">
+  <value>تم التعديل بواسطة</value>
+</data>
+
+	<data name="NoStockHistory" xml:space="preserve">
+  <value>لا توجد تغييرات مسجلة في المخزون.</value>
+</data>
+	<data name="Stock_Opening" xml:space="preserve">
+  <value>المخزون الأولي</value>
+</data>
 </root>

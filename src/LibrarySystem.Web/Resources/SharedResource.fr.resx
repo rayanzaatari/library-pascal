@@ -295,4 +295,108 @@
 	<data name="User_SecurityStampUpdateFailed" xml:space="preserve">
     <value>Le compte a été mis à jour, mais l'invalidation des sessions a échoué.</value>
 </data>
+	<data name="AdjustStock" xml:space="preserve">
+  <value>Ajuster le stock</value>
+</data>
+
+	<data name="Quantity" xml:space="preserve">
+  <value>Quantité</value>
+</data>
+
+	<data name="Reason" xml:space="preserve">
+  <value>Motif</value>
+</data>
+
+	<data name="SaveChanges" xml:space="preserve">
+  <value>Enregistrer les modifications</value>
+</data>
+
+	<data name="Cancel" xml:space="preserve">
+  <value>Annuler</value>
+</data>
+
+	<data name="StockUpdatedSuccessfully" xml:space="preserve">
+  <value>Stock mis à jour avec succès.</value>
+</data>
+
+	<data name="QuantityCannotBeZero" xml:space="preserve">
+  <value>La quantité ne peut pas être nulle.</value>
+</data>
+
+	<data name="StockQuantityHelp" xml:space="preserve">
+  <value>Les nombres positifs ajoutent des exemplaires. Les nombres négatifs en retirent.</value>
+</data>
+	<data name="Stock_NotEnoughAvailable" xml:space="preserve">
+  <value>Pas assez d'exemplaires disponibles.</value>
+</data>
+	<data name="Stock_QuantityMustBePositive" xml:space="preserve">
+  <value>La quantité doit être supérieure à zéro.</value>
+</data>
+	<data name="BookDetails" xml:space="preserve">
+  <value>Détails du livre</value>
+</data>
+	<data name="Title" xml:space="preserve">
+  <value>Titre</value>
+</data>
+	<data name="Author" xml:space="preserve">
+  <value>Auteur</value>
+</data>
+	<data name="Category" xml:space="preserve">
+  <value>Catégorie</value>
+</data>
+	<data name="TotalCopies" xml:space="preserve">
+  <value>Nombre total d'exemplaires</value>
+</data>
+	<data name="AvailableCopies" xml:space="preserve">
+  <value>Exemplaires disponibles</value>
+</data>
+	<data name="Availability" xml:space="preserve">
+  <value>Disponibilité</value>
+</data>
+	<data name="Available" xml:space="preserve">
+  <value>Disponible</value>
+</data>
+	<data name="NotAvailable" xml:space="preserve">
+  <value>Indisponible</value>
+</data>
+	<data name="BackToBooks" xml:space="preserve">
+  <value>Retour aux livres</value>
+</data>
+	<data name="StockQuantityRange" xml:space="preserve">
+  <value>La quantité doit être comprise entre -10000 et 10000.</value>
+</data>
+	<data name="StockReasonRequired" xml:space="preserve">
+  <value>Le motif est obligatoire.</value>
+</data>
+	<data name="StockReasonMaxLength" xml:space="preserve">
+  <value>Le motif ne peut pas dépasser 500 caractères.</value>
+</data>
+	<data name="EditBook" xml:space="preserve">
+  <value>Modifier le livre</value>
+</data>
+	<data name="SelectAuthor" xml:space="preserve">
+  <value>Sélectionner un auteur</value>
+</data>
+
+	<data name="SelectCategory" xml:space="preserve">
+  <value>Sélectionner une catégorie</value>
+</data>
+	<data name="StockHistory" xml:space="preserve">
+  <value>Historique du stock</value>
+</data>
+
+	<data name="Date" xml:space="preserve">
+  <value>Date</value>
+</data>
+
+	<data name="ChangedBy" xml:space="preserve">
+  <value>Modifié par</value>
+</data>
+
+	<data name="NoStockHistory" xml:space="preserve">
+  <value>Aucun mouvement de stock enregistré.</value>
+</data>
+	<data name="Stock_Opening" xml:space="preserve">
+  <value>Stock initial</value>
+</data>
 </root>

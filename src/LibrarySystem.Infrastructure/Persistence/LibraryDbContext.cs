@@ -15,7 +15,8 @@ public class LibraryDbContext(DbContextOptions<LibraryDbContext> options)
     public DbSet<Loan> Loans => Set<Loan>();
     public DbSet<StockMovement> StockMovements => Set<StockMovement>();
 
-    Task IUnitOfWork.SaveChangesAsync(CancellationToken ct) => SaveChangesAsync(ct);
+    Task<int> IUnitOfWork.SaveChangesAsync(CancellationToken ct) =>
+    SaveChangesAsync(ct);
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
