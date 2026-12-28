@@ -532,4 +532,53 @@
 	<data name="Error_NotFoundMessage" xml:space="preserve">
   <value>Désolé, la page que vous recherchez n'existe pas.</value>
 </data>
+	<data name="Book_CreateTitle" xml:space="preserve">
+  <value>Créer un livre</value>
+</data>
+
+	<data name="Book_OpeningStock" xml:space="preserve">
+  <value>Stock initial</value>
+</data>
+	<data name="Account_InvalidLogin" xml:space="preserve">
+  <value>Adresse e-mail ou mot de passe incorrect.</value>
+</data>
+	<data name="Validation_FullNameRequired" xml:space="preserve">
+  <value>Le nom complet est obligatoire.</value>
+</data>
+	<data name="Validation_FullNameMaxLength" xml:space="preserve">
+  <value>Le nom complet ne peut pas dépasser 100 caractères.</value>
+</data>
+	<data name="Validation_EmailRequired" xml:space="preserve">
+  <value>L'adresse e-mail est obligatoire.</value>
+</data>
+	<data name="Validation_PasswordRequired" xml:space="preserve">
+  <value>Le mot de passe est obligatoire.</value>
+</data>
+	<data name="Validation_PasswordMinLength" xml:space="preserve">
+  <value>Le mot de passe doit contenir au moins 8 caractères.</value>
+</data>
+	<data name="Validation_ConfirmPasswordRequired" xml:space="preserve">
+  <value>Veuillez confirmer votre mot de passe.</value>
+</data>
+	<data name="Book_IsbnRequired" xml:space="preserve">
+  <value>Le numéro ISBN est obligatoire.</value>
+</data>
+	<data name="Book_IsbnMaxLength" xml:space="preserve">
+  <value>Le numéro ISBN ne peut pas dépasser 20 caractères.</value>
+</data>
+	<data name="Book_TitleRequired" xml:space="preserve">
+  <value>Le titre du livre est obligatoire.</value>
+</data>
+	<data name="Book_TitleMaxLength" xml:space="preserve">
+  <value>Le titre du livre ne peut pas dépasser 200 caractères.</value>
+</data>
+	<data name="Book_AuthorRequired" xml:space="preserve">
+  <value>Veuillez sélectionner un auteur.</value>
+</data>
+	<data name="Book_CategoryRequired" xml:space="preserve">
+  <value>Veuillez sélectionner une catégorie.</value>
+</data>
+	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
+  <value>Le stock initial ne peut pas être négatif.</value>
+</data>
 </root>
