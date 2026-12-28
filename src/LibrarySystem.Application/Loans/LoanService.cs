@@ -50,7 +50,14 @@ public class LoanService(
 
         loans.Add(loan);
 
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (ConcurrencyConflictException)
+        {
+            return Result.Fail("Loan_ConcurrencyConflict");
+        }
 
         return Result.Ok();
     }

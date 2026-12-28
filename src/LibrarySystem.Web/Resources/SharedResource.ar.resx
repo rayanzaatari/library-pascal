@@ -523,4 +523,13 @@
 	<data name="Loan_UnknownBorrower" xml:space="preserve">
   <value>مستعير غير معروف</value>
 </data>
+	<data name="Loan_ConcurrencyConflict" xml:space="preserve">
+  <value>تمت استعارة هذا الكتاب للتو من قبل شخص آخر. يرجى المحاولة مرة أخرى.</value>
+</data>
+	<data name="Error_NotFoundTitle" xml:space="preserve">
+  <value>الصفحة غير موجودة</value>
+</data>
+	<data name="Error_NotFoundMessage" xml:space="preserve">
+  <value>عذراً، الصفحة التي تبحث عنها غير موجودة.</value>
+</data>
 </root>

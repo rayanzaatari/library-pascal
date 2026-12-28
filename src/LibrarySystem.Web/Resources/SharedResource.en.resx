@@ -523,4 +523,13 @@
 	<data name="Loan_UnknownBorrower" xml:space="preserve">
   <value>Unknown borrower</value>
 </data>
+	<data name="Loan_ConcurrencyConflict" xml:space="preserve">
+  <value>This book was just borrowed by someone else. Please try again.</value>
+</data>
+	<data name="Error_NotFoundTitle" xml:space="preserve">
+  <value>Page Not Found</value>
+</data>
+	<data name="Error_NotFoundMessage" xml:space="preserve">
+  <value>Sorry, the page you are looking for does not exist.</value>
+</data>
 </root>
