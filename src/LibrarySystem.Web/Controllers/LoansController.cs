@@ -7,10 +7,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Security.Claims;
 
 namespace LibrarySystem.Web.Controllers;
 
-[Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
+[Authorize]
 public class LoansController(
     ILoanService loanService,
     IUserService userService,
@@ -18,6 +19,7 @@ public class LoansController(
     IStringLocalizer<SharedResource> L) : Controller
 {
     [HttpGet]
+    [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Issue(CancellationToken ct)
     {
         await LoadDropdowns(ct);
@@ -27,6 +29,7 @@ public class LoansController(
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Issue(
         IssueLoanViewModel model,
         CancellationToken ct)
@@ -70,26 +73,59 @@ public class LoansController(
 
         return RedirectToAction(nameof(Issue));
     }
+
     [HttpGet]
+    [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Active(CancellationToken ct)
     {
         var loans = await loanService.GetActiveAsync(ct);
+        var users = await userService.GetAllAsync(ct);
 
-        return View(loans);
+        var result = loans.Select(loan =>
+        {
+            var borrower = users.FirstOrDefault(
+                u => u.Id == loan.BorrowerId);
+
+            return loan with
+            {
+                BorrowerDisplayName = borrower is null
+                    ? L["Loan_UnknownBorrower"].Value
+                    : $"{borrower.FullName} ({borrower.Email})"
+            };
+        }).ToList();
+
+        return View(result);
     }
+
     [HttpGet]
+    [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Overdue(CancellationToken ct)
     {
         var loans = await loanService.GetOverdueAsync(ct);
+        var users = await userService.GetAllAsync(ct);
 
-        return View(loans);
+        var result = loans.Select(loan =>
+        {
+            var borrower = users.FirstOrDefault(
+                u => u.Id == loan.BorrowerId);
+
+            return loan with
+            {
+                BorrowerDisplayName = borrower is null
+                    ? L["Loan_UnknownBorrower"].Value
+                    : $"{borrower.FullName} ({borrower.Email})"
+            };
+        }).ToList();
+
+        return View(result);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Return(
-     int loanId,
-     CancellationToken ct)
+        int loanId,
+        CancellationToken ct)
     {
         var result = await loanService.ReturnAsync(loanId, ct);
 
@@ -104,6 +140,23 @@ public class LoansController(
 
         return RedirectToAction(nameof(Active));
     }
+
+    [HttpGet]
+    [Authorize(Roles = AppRoles.Borrower)]
+    public async Task<IActionResult> Mine(CancellationToken ct)
+    {
+        var borrowerId = User.FindFirstValue(
+            ClaimTypes.NameIdentifier);
+
+        if (string.IsNullOrWhiteSpace(borrowerId))
+            return Challenge();
+
+        var loans = await loanService.GetByBorrowerAsync(
+            borrowerId, ct);
+
+        return View(loans);
+    }
+
     private async Task LoadDropdowns(CancellationToken ct)
     {
         var users = await userService.GetAllAsync(ct);
@@ -121,12 +174,12 @@ public class LoansController(
             null, null, ct);
 
         ViewBag.Books = books
-    .Where(b => b.AvailableCopies > 0)
-    .Select(b => new SelectListItem
-    {
-        Value = b.Id.ToString(),
-        Text = $"{b.Title} ({L["AvailableCopiesCount", b.AvailableCopies]})"
-    })
-    .ToList();
+            .Where(b => b.AvailableCopies > 0)
+            .Select(b => new SelectListItem
+            {
+                Value = b.Id.ToString(),
+                Text = $"{b.Title} ({L["AvailableCopiesCount", b.AvailableCopies]})"
+            })
+            .ToList();
     }
 }

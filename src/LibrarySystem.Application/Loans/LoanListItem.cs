@@ -6,4 +6,8 @@ public record LoanListItem(
     string BookTitle,
     string BorrowerId,
     DateTime BorrowedAtUtc,
-    DateTime DueAtUtc);
+    DateTime DueAtUtc,
+    DateTime? ReturnedAtUtc = null)
+{
+    public string BorrowerDisplayName { get; init; } = string.Empty;
+}

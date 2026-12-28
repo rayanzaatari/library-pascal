@@ -502,5 +502,25 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>لا توجد إعارات نشطة.</value>
 </data>
-
+	<data name="Nav_MyLoans" xml:space="preserve">
+  <value>إعاراتي</value>
+</data>
+	<data name="Loan_NoMyLoans" xml:space="preserve">
+  <value>ليس لديك أي إعارات.</value>
+</data>
+	<data name="Loan_ReturnedDate" xml:space="preserve">
+  <value>تاريخ الإرجاع</value>
+</data>
+	<data name="Loan_Status" xml:space="preserve">
+  <value>الحالة</value>
+</data>
+	<data name="Loan_Returned" xml:space="preserve">
+  <value>تم الإرجاع</value>
+</data>
+	<data name="Loan_Active" xml:space="preserve">
+  <value>نشطة</value>
+</data>
+	<data name="Loan_UnknownBorrower" xml:space="preserve">
+  <value>مستعير غير معروف</value>
+</data>
 </root>

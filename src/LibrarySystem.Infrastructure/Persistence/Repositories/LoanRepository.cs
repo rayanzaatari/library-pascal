@@ -6,6 +6,17 @@ namespace LibrarySystem.Infrastructure.Persistence.Repositories;
 
 public class LoanRepository(LibraryDbContext db) : ILoanRepository
 {
+    public async Task<IReadOnlyList<Loan>> GetByBorrowerAsync(
+    string borrowerId,
+    CancellationToken ct = default)
+    {
+        return await db.Loans
+            .AsNoTracking()
+            .Include(l => l.Book)
+            .Where(l => l.BorrowerId == borrowerId)
+            .OrderByDescending(l => l.BorrowedAtUtc)
+            .ToListAsync(ct);
+    }
     public async Task<IReadOnlyList<Loan>> GetActiveAsync(
     CancellationToken ct = default)
     {

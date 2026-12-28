@@ -1,0 +1,65 @@
+﻿@using LibrarySystem.Application.Loans
+@model IReadOnlyList<LoanListItem>
+
+@{
+    ViewData["Title"] = L["Nav_MyLoans"];
+}
+
+<h1>@L["Nav_MyLoans"]</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        @L["Loan_NoMyLoans"]
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@L["Loan_Book"]</th>
+                <th>@L["Loan_BorrowedDate"]</th>
+                <th>@L["Loan_DueDate"]</th>
+                <th>@L["Loan_ReturnedDate"]</th>
+                <th>@L["Loan_Status"]</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var loan in Model)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+
+                    <td>
+                        @loan.BorrowedAtUtc.ToString("yyyy-MM-dd")
+                    </td>
+
+                    <td>
+                        @loan.DueAtUtc.ToString("yyyy-MM-dd")
+                    </td>
+
+                    <td>
+                        @(loan.ReturnedAtUtc?.ToString("yyyy-MM-dd") ?? "-")
+                    </td>
+
+                    <td>
+                        @if (loan.ReturnedAtUtc != null)
+                        {
+                            <span class="badge bg-secondary">
+                                @L["Loan_Returned"]
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                @L["Loan_Active"]
+                            </span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

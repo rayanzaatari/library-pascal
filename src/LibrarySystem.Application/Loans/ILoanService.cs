@@ -12,8 +12,14 @@ public interface ILoanService
     Task<Result> ReturnAsync(
         int loanId,
         CancellationToken ct = default);
+
     Task<IReadOnlyList<LoanListItem>> GetOverdueAsync(
     CancellationToken ct = default);
+
     Task<IReadOnlyList<LoanListItem>> GetActiveAsync(
+    CancellationToken ct = default);
+
+    Task<IReadOnlyList<LoanListItem>> GetByBorrowerAsync(
+    string borrowerId,
     CancellationToken ct = default);
 }
