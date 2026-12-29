@@ -1,0 +1,57 @@
+﻿@using LibrarySystem.Application.Loans
+@model IReadOnlyList<LoanListItem>
+
+@{
+    ViewData["Title"] = L["Loan_OverdueTitle"];
+}
+
+<h1>@L["Loan_OverdueTitle"]</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        @L["Loan_NoOverdue"]
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@L["Loan_Book"]</th>
+                <th>@L["Loan_Borrower"]</th>
+                <th>@L["Loan_BorrowedDate"]</th>
+                <th>@L["Loan_DueDate"]</th>
+                <th>@L["Common_Actions"]</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var loan in Model)
+            {
+                <tr>
+                    <td>@loan.BookTitle</td>
+                    <td>@loan.BorrowerId</td>
+                    <td>@loan.BorrowedAtUtc.ToString("yyyy-MM-dd")</td>
+                    <td>@loan.DueAtUtc.ToString("yyyy-MM-dd")</td>
+
+                    <td>
+                        <form asp-controller="Loans"
+                              asp-action="Return"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="loanId"
+                                   value="@loan.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-success">
+                                @L["Loan_Return"]
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

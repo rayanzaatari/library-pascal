@@ -463,4 +463,44 @@
 	<data name="Details" xml:space="preserve">
   <value>التفاصيل</value>
 </data>
+	<data name="Loan_OverdueTitle" xml:space="preserve">
+  <value>الإعارات المتأخرة</value>
+</data>
+	<data name="Loan_NoOverdue" xml:space="preserve">
+  <value>لا توجد إعارات متأخرة.</value>
+</data>
+	<data name="Loan_Book" xml:space="preserve">
+  <value>الكتاب</value>
+</data>
+	<data name="Loan_Borrower" xml:space="preserve">
+  <value>المستعير</value>
+</data>
+	<data name="Loan_BorrowedDate" xml:space="preserve">
+  <value>تاريخ الاستعارة</value>
+</data>
+	<data name="Loan_DueDate" xml:space="preserve">
+  <value>تاريخ الإرجاع المتوقع</value>
+</data>
+	<data name="Common_Actions" xml:space="preserve">
+  <value>الإجراءات</value>
+</data>
+	<data name="Loan_Return" xml:space="preserve">
+  <value>إرجاع</value>
+</data>
+	<data name="Loan_ReturnedSuccessfully" xml:space="preserve">
+  <value>تم إرجاع الكتاب بنجاح.</value>
+</data>
+	<data name="Loan_NotFound" xml:space="preserve">
+  <value>الإعارة غير موجودة.</value>
+</data>
+	<data name="Loan_AlreadyReturned" xml:space="preserve">
+  <value>تم إرجاع هذه الإعارة مسبقاً.</value>
+</data>
+	<data name="Loan_ActiveTitle" xml:space="preserve">
+  <value>الإعارات النشطة</value>
+</data>
+	<data name="Loan_NoActive" xml:space="preserve">
+  <value>لا توجد إعارات نشطة.</value>
+</data>
+
 </root>

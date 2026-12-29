@@ -70,7 +70,40 @@ public class LoansController(
 
         return RedirectToAction(nameof(Issue));
     }
+    [HttpGet]
+    public async Task<IActionResult> Active(CancellationToken ct)
+    {
+        var loans = await loanService.GetActiveAsync(ct);
 
+        return View(loans);
+    }
+    [HttpGet]
+    public async Task<IActionResult> Overdue(CancellationToken ct)
+    {
+        var loans = await loanService.GetOverdueAsync(ct);
+
+        return View(loans);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Return(
+     int loanId,
+     CancellationToken ct)
+    {
+        var result = await loanService.ReturnAsync(loanId, ct);
+
+        if (!result.Succeeded)
+        {
+            TempData["Error"] = L[result.ErrorCode!].Value;
+        }
+        else
+        {
+            TempData["Success"] = L["Loan_ReturnedSuccessfully"].Value;
+        }
+
+        return RedirectToAction(nameof(Active));
+    }
     private async Task LoadDropdowns(CancellationToken ct)
     {
         var users = await userService.GetAllAsync(ct);

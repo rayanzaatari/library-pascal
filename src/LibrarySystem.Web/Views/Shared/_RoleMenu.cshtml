@@ -49,6 +49,19 @@
            asp-action="Issue">@L["IssueLoan"]</a>
     </li>
 
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Loans"
+           asp-action="Active">@L["Loan_ActiveTitle"]</a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link text-dark"
+           asp-controller="Loans"
+           asp-action="Overdue">@L["Loan_OverdueTitle"]</a>
+    </li>
+
+
     @* Enable Stock and Loans when their controllers exist.
 
     <li class="nav-item">

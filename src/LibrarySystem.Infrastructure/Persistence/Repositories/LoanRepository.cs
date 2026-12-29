@@ -6,6 +6,15 @@ namespace LibrarySystem.Infrastructure.Persistence.Repositories;
 
 public class LoanRepository(LibraryDbContext db) : ILoanRepository
 {
+    public async Task<IReadOnlyList<Loan>> GetActiveAsync(
+    CancellationToken ct = default)
+    {
+        return await db.Loans
+            .Include(l => l.Book)
+            .Where(l => l.ReturnedAtUtc == null)
+            .OrderBy(l => l.DueAtUtc)
+            .ToListAsync(ct);
+    }
     public Task<int> CountActiveAsync(
         string borrowerId,
         CancellationToken ct = default) =>
@@ -23,6 +32,27 @@ public class LoanRepository(LibraryDbContext db) : ILoanRepository
                  l.BookId == bookId &&
                  l.ReturnedAtUtc == null,
             ct);
+
+    public Task<Loan?> GetByIdAsync(
+        int id,
+        CancellationToken ct = default) =>
+        db.Loans
+            .Include(l => l.Book)
+            .FirstOrDefaultAsync(l => l.Id == id, ct);
+
+    public async Task<IReadOnlyList<Loan>> GetOverdueAsync(
+        DateTime nowUtc,
+        CancellationToken ct = default)
+    {
+        return await db.Loans
+            .AsNoTracking()
+            .Include(l => l.Book)
+            .Where(l =>
+                l.ReturnedAtUtc == null &&
+                l.DueAtUtc < nowUtc)
+            .OrderBy(l => l.DueAtUtc)
+            .ToListAsync(ct);
+    }
 
     public void Add(Loan loan) =>
         db.Loans.Add(loan);

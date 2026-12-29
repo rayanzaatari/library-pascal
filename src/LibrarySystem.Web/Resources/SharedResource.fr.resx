@@ -463,4 +463,44 @@
 	<data name="Details" xml:space="preserve">
   <value>Détails</value>
 </data>
+	<data name="Loan_OverdueTitle" xml:space="preserve">
+  <value>Emprunts en retard</value>
+</data>
+	<data name="Loan_NoOverdue" xml:space="preserve">
+  <value>Aucun emprunt en retard.</value>
+</data>
+	<data name="Loan_Book" xml:space="preserve">
+  <value>Livre</value>
+</data>
+	<data name="Loan_Borrower" xml:space="preserve">
+  <value>Emprunteur</value>
+</data>
+	<data name="Loan_BorrowedDate" xml:space="preserve">
+  <value>Date d'emprunt</value>
+</data>
+	<data name="Loan_DueDate" xml:space="preserve">
+  <value>Date de retour prévue</value>
+</data>
+	<data name="Common_Actions" xml:space="preserve">
+  <value>Actions</value>
+</data>
+	<data name="Loan_Return" xml:space="preserve">
+  <value>Retourner</value>
+</data>
+	<data name="Loan_ReturnedSuccessfully" xml:space="preserve">
+  <value>Livre retourné avec succès.</value>
+</data>
+	<data name="Loan_NotFound" xml:space="preserve">
+  <value>Emprunt introuvable.</value>
+</data>
+	<data name="Loan_AlreadyReturned" xml:space="preserve">
+  <value>Cet emprunt a déjà été retourné.</value>
+</data>
+	<data name="Loan_ActiveTitle" xml:space="preserve">
+  <value>Emprunts en cours</value>
+</data>
+	<data name="Loan_NoActive" xml:space="preserve">
+  <value>Aucun emprunt en cours.</value>
+</data>
+
 </root>

@@ -54,4 +54,61 @@ public class LoanService(
 
         return Result.Ok();
     }
+    public async Task<Result> ReturnAsync(
+    int loanId,
+    CancellationToken ct = default)
+    {
+        var loan = await loans.GetByIdAsync(loanId, ct);
+
+        if (loan is null)
+            return Result.Fail("Loan_NotFound");
+
+        if (loan.ReturnedAtUtc is not null)
+            return Result.Fail("Loan_AlreadyReturned");
+
+        var book = await books.GetByIdAsync(loan.BookId, ct);
+
+        if (book is null)
+            return Result.Fail("Book_NotFound");
+
+        var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
+
+        loan.Return(nowUtc);
+
+        book.CheckIn();
+
+        await unitOfWork.SaveChangesAsync(ct);
+
+        return Result.Ok();
+    }
+    public async Task<IReadOnlyList<LoanListItem>> GetOverdueAsync(
+    CancellationToken ct = default)
+    {
+        var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
+
+        var overdueLoans = await loans.GetOverdueAsync(nowUtc, ct);
+
+        return overdueLoans.Select(loan => new LoanListItem(
+            loan.Id,
+            loan.BookId,
+            loan.Book.Title,
+            loan.BorrowerId,
+            loan.BorrowedAtUtc,
+            loan.DueAtUtc
+        )).ToList();
+    }
+    public async Task<IReadOnlyList<LoanListItem>> GetActiveAsync(
+    CancellationToken ct = default)
+    {
+        var activeLoans = await loans.GetActiveAsync(ct);
+
+        return activeLoans.Select(loan => new LoanListItem(
+            loan.Id,
+            loan.BookId,
+            loan.Book.Title,
+            loan.BorrowerId,
+            loan.BorrowedAtUtc,
+            loan.DueAtUtc
+        )).ToList();
+    }
 }

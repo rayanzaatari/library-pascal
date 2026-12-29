@@ -463,4 +463,43 @@
 	<data name="Details" xml:space="preserve">
   <value>Details</value>
 </data>
+	<data name="Loan_OverdueTitle" xml:space="preserve">
+  <value>Overdue Loans</value>
+</data>
+	<data name="Loan_NoOverdue" xml:space="preserve">
+  <value>No overdue loans found.</value>
+</data>
+	<data name="Loan_Book" xml:space="preserve">
+  <value>Book</value>
+</data>
+	<data name="Loan_Borrower" xml:space="preserve">
+  <value>Borrower</value>
+</data>
+	<data name="Loan_BorrowedDate" xml:space="preserve">
+  <value>Borrowed Date</value>
+</data>
+	<data name="Loan_DueDate" xml:space="preserve">
+  <value>Due Date</value>
+</data>
+	<data name="Common_Actions" xml:space="preserve">
+  <value>Actions</value>
+</data>
+	<data name="Loan_Return" xml:space="preserve">
+  <value>Return</value>
+</data>
+	<data name="Loan_ReturnedSuccessfully" xml:space="preserve">
+  <value>Book returned successfully.</value>
+</data>
+	<data name="Loan_NotFound" xml:space="preserve">
+  <value>Loan not found.</value>
+</data>
+	<data name="Loan_AlreadyReturned" xml:space="preserve">
+  <value>This loan has already been returned.</value>
+</data>
+	<data name="Loan_ActiveTitle" xml:space="preserve">
+  <value>Active Loans</value>
+</data>
+	<data name="Loan_NoActive" xml:space="preserve">
+  <value>No active loans found.</value>
+</data>
 </root>
