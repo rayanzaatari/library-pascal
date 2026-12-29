@@ -1,9 +1,10 @@
 ﻿@using LibrarySystem.Application.Books
-@model IReadOnlyList<BookListItem>
 @using LibrarySystem.Domain.Constants
+@model IReadOnlyList<BookListItem>
 
 @{
     ViewData["Title"] = L["Nav_Books"];
+
     var canManage = User.IsInRole(AppRoles.Admin)
                  || User.IsInRole(AppRoles.Librarian);
 }
@@ -18,17 +19,19 @@
 }
 
 <form method="get" asp-action="Index" class="row g-2 mb-4">
+
     <div class="col-md-5">
         <input type="text"
                name="term"
                value="@ViewBag.Term"
                class="form-control"
-               placeholder="Search by title, author or ISBN" />
+               placeholder="@L["SearchBooksPlaceholder"]" />
     </div>
 
     <div class="col-md-4">
         <select name="categoryId" class="form-select">
-            <option value="">All categories</option>
+
+            <option value="">@L["AllCategories"]</option>
 
             @foreach (var category in ViewBag.Categories)
             {
@@ -45,25 +48,27 @@
                     </option>
                 }
             }
+
         </select>
     </div>
 
     <div class="col-md-3">
         <button type="submit" class="btn btn-primary">
-            Search
+            @L["Search"]
         </button>
     </div>
+
 </form>
 
 <table class="table table-striped">
     <thead>
         <tr>
             <th>ISBN</th>
-            <th>Title</th>
-            <th>Author</th>
-            <th>Category</th>
-            <th>Available</th>
-            <th>Actions</th>
+            <th>@L["Title"]</th>
+            <th>@L["Author"]</th>
+            <th>@L["Category"]</th>
+            <th>@L["Available"]</th>
+            <th>@L["Actions"]</th>
         </tr>
     </thead>
 
@@ -81,7 +86,7 @@
                     <a asp-action="Details"
                        asp-route-id="@book.Id"
                        class="btn btn-sm btn-outline-primary">
-                        Details
+                        @L["Details"]
                     </a>
 
                     @if (canManage)

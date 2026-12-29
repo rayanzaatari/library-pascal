@@ -1,0 +1,81 @@
+﻿@model LibrarySystem.Web.ViewModels.IssueLoanViewModel
+
+@{
+    ViewData["Title"] = L["IssueLoan"];
+}
+
+<h1>@L["IssueLoan"]</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-controller="Loans"
+              asp-action="Issue"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="BorrowerId"
+                       class="form-label">
+                    @L["SelectBorrower"]
+                </label>
+
+                <select asp-for="BorrowerId"
+                        asp-items="ViewBag.Borrowers"
+                        class="form-select">
+
+                    <option value="">
+                        @L["SelectBorrower"]
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="BorrowerId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BookId"
+                       class="form-label">
+                    @L["SelectBook"]
+                </label>
+
+                <select asp-for="BookId"
+                        asp-items="ViewBag.Books"
+                        class="form-select">
+
+                    <option value="0">
+                        @L["SelectBook"]
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="BookId"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary">
+                @L["IssueLoan"]
+            </button>
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="btn btn-secondary">
+                @L["Cancel"]
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

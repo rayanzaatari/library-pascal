@@ -399,4 +399,68 @@
 	<data name="Stock_Opening" xml:space="preserve">
   <value>المخزون الأولي</value>
 </data>
+	<data name="IssueLoan" xml:space="preserve">
+  <value>إعارة كتاب</value>
+</data>
+
+	<data name="SelectBorrower" xml:space="preserve">
+  <value>اختر المستعير</value>
+</data>
+
+	<data name="SelectBook" xml:space="preserve">
+  <value>اختر الكتاب</value>
+</data>
+
+	<data name="Loan_InvalidBorrower" xml:space="preserve">
+  <value>يرجى اختيار مستعير صالح ونشط.</value>
+</data>
+
+	<data name="Loan_NoCopies" xml:space="preserve">
+  <value>لا توجد نسخ متاحة من هذا الكتاب.</value>
+</data>
+
+	<data name="Loan_MaxActiveReached" xml:space="preserve">
+  <value>لدى هذا المستعير 3 إعارات نشطة بالفعل.</value>
+</data>
+
+	<data name="Loan_AlreadyBorrowed" xml:space="preserve">
+  <value>لدى هذا المستعير إعارة نشطة لنفس الكتاب.</value>
+</data>
+
+	<data name="Book_NotFound" xml:space="preserve">
+  <value>الكتاب غير موجود.</value>
+</data>
+
+	<data name="Loan_IssuedSuccessfully" xml:space="preserve">
+  <value>تمت إعارة الكتاب بنجاح.</value>
+</data>
+
+	<data name="AvailableCopiesCount" xml:space="preserve">
+  <value>النسخ المتاحة: {0}</value>
+</data>
+	<data name="Loan_SelectBookRequired" xml:space="preserve">
+  <value>يرجى اختيار كتاب.</value>
+</data>
+	<data name="Loan_SelectBorrowerRequired" xml:space="preserve">
+  <value>يرجى اختيار مستعير.</value>
+</data>
+	<data name="SearchBooksPlaceholder" xml:space="preserve">
+  <value>البحث حسب العنوان أو المؤلف أو ISBN</value>
+</data>
+
+	<data name="AllCategories" xml:space="preserve">
+  <value>جميع الفئات</value>
+</data>
+
+	<data name="Search" xml:space="preserve">
+  <value>بحث</value>
+</data>
+
+	<data name="Actions" xml:space="preserve">
+  <value>الإجراءات</value>
+</data>
+
+	<data name="Details" xml:space="preserve">
+  <value>التفاصيل</value>
+</data>
 </root>
