@@ -481,9 +481,6 @@
 	<data name="Loan_DueDate" xml:space="preserve">
   <value>Due Date</value>
 </data>
-	<data name="Common_Actions" xml:space="preserve">
-  <value>Actions</value>
-</data>
 	<data name="Loan_Return" xml:space="preserve">
   <value>Return</value>
 </data>
@@ -502,9 +499,7 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>No active loans found.</value>
 </data>
-	<data name="Nav_MyLoans" xml:space="preserve">
-  <value>My Loans</value>
-</data>
+	
 	<data name="Loan_NoMyLoans" xml:space="preserve">
   <value>You have no loans.</value>
 </data>
@@ -577,5 +572,12 @@
 </data>
 	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
   <value>Opening copies cannot be negative.</value>
+</data>
+	<data name="Loan_InvalidDays" xml:space="preserve">
+  <value>Loan duration must be greater than zero days.</value>
+</data>
+
+	<data name="Loan_NothingToReturn" xml:space="preserve">
+  <value>There are no borrowed copies to return.</value>
 </data>
 </root>

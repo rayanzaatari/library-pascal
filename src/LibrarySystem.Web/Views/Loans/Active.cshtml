@@ -39,7 +39,7 @@ else
                         <form asp-controller="Loans"
                               asp-action="Return"
                               method="post">
-
+                            @Html.AntiForgeryToken()
                             <input type="hidden"
                                    name="loanId"
                                    value="@loan.Id" />

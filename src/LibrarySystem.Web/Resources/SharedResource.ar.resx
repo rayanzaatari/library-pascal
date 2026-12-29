@@ -481,9 +481,7 @@
 	<data name="Loan_DueDate" xml:space="preserve">
   <value>تاريخ الإرجاع المتوقع</value>
 </data>
-	<data name="Common_Actions" xml:space="preserve">
-  <value>الإجراءات</value>
-</data>
+
 	<data name="Loan_Return" xml:space="preserve">
   <value>إرجاع</value>
 </data>
@@ -502,9 +500,7 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>لا توجد إعارات نشطة.</value>
 </data>
-	<data name="Nav_MyLoans" xml:space="preserve">
-  <value>إعاراتي</value>
-</data>
+	
 	<data name="Loan_NoMyLoans" xml:space="preserve">
   <value>ليس لديك أي إعارات.</value>
 </data>
@@ -539,9 +535,7 @@
 	<data name="Book_OpeningStock" xml:space="preserve">
   <value>المخزون الأولي</value>
 </data>
-	<data name="Account_InvalidLogin" xml:space="preserve">
-  <value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value>
-</data>
+	
 	<data name="Validation_FullNameRequired" xml:space="preserve">
   <value>الاسم الكامل مطلوب.</value>
 </data>
@@ -580,5 +574,12 @@
 </data>
 	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
   <value>لا يمكن أن يكون المخزون الأولي سالبًا.</value>
+</data>
+	<data name="Loan_InvalidDays" xml:space="preserve">
+  <value>يجب أن تكون مدة الإعارة أكبر من صفر يوم.</value>
+</data>
+
+	<data name="Loan_NothingToReturn" xml:space="preserve">
+  <value>لا توجد نسخ مستعارة لإرجاعها.</value>
 </data>
 </root>
