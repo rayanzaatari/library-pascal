@@ -1,15 +1,16 @@
 ﻿@using LibrarySystem.Application.Books
 @using LibrarySystem.Domain.Constants
+@using System.Globalization
 @model BookDetails
 
 @{
-    ViewData["Title"] = "Book Details";
+    ViewData["Title"] = L["BookDetails"];
 
     var canManage = User.IsInRole(AppRoles.Admin)
                  || User.IsInRole(AppRoles.Librarian);
 }
 
-<h1>Book Details</h1>
+<h1>@L["BookDetails"]</h1>
 
 <hr />
 
@@ -23,36 +24,36 @@
             <dt class="col-sm-3">ISBN</dt>
             <dd class="col-sm-9">@Model.Isbn</dd>
 
-            <dt class="col-sm-3">Title</dt>
+            <dt class="col-sm-3">@L["Title"]</dt>
             <dd class="col-sm-9">@Model.Title</dd>
 
-            <dt class="col-sm-3">Author</dt>
+            <dt class="col-sm-3">@L["Author"]</dt>
             <dd class="col-sm-9">@Model.AuthorName</dd>
 
-            <dt class="col-sm-3">Category</dt>
+            <dt class="col-sm-3">@L["Category"]</dt>
             <dd class="col-sm-9">@Model.CategoryName</dd>
 
-            <dt class="col-sm-3">Total Copies</dt>
+            <dt class="col-sm-3">@L["TotalCopies"]</dt>
             <dd class="col-sm-9">@Model.TotalCopies</dd>
 
-            <dt class="col-sm-3">Available Copies</dt>
+            <dt class="col-sm-3">@L["AvailableCopies"]</dt>
             <dd class="col-sm-9">
                 @Model.AvailableCopies
             </dd>
 
-            <dt class="col-sm-3">Availability</dt>
+            <dt class="col-sm-3">@L["Availability"]</dt>
             <dd class="col-sm-9">
 
                 @if (Model.AvailableCopies > 0)
                 {
                     <span class="badge bg-success">
-                        Available
+                        @L["Available"]
                     </span>
                 }
                 else
                 {
                     <span class="badge bg-danger">
-                        Not Available
+                        @L["NotAvailable"]
                     </span>
                 }
 
@@ -61,6 +62,62 @@
         </dl>
 
         <hr />
+        @if (canManage)
+        {
+            var movements =
+                ViewBag.StockMovements as
+                IReadOnlyList<StockMovementListItem>;
+
+            <h3 class="mt-4">@L["StockHistory"]</h3>
+
+            @if (movements != null && movements.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>@L["Quantity"]</th>
+                                <th>@L["Reason"]</th>
+                                <th>@L["Date"]</th>
+                                <th>@L["ChangedBy"]</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var movement in movements)
+                            {
+                                <tr>
+                                    <td>
+                                        @(movement.Quantity > 0 ? "+" : "")@movement.Quantity
+                                    </td>
+
+                                    <td>
+                                        @(movement.Reason == "Stock_Opening"
+                                            ? L["Stock_Opening"].Value
+                                            : movement.Reason)
+                                    </td>
+
+                                    <td>
+                                        @movement.CreatedAtUtc.ToLocalTime().ToString(
+                                            "g", CultureInfo.CurrentCulture)
+                                    </td>
+
+                                    <td>@movement.CreatedByUserId</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">
+                    @L["NoStockHistory"]
+                </p>
+            }
+
+            <hr />
+        }
 
         @if (canManage)
         {
@@ -69,11 +126,18 @@
                class="btn btn-primary">
                 @L["Common_Edit"]
             </a>
+
+            <a asp-controller="Stock"
+               asp-action="Adjust"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                @L["AdjustStock"]
+            </a>
         }
 
         <a asp-action="Index"
            class="btn btn-secondary">
-            Back to Books
+            @L["BackToBooks"]
         </a>
 
     </div>

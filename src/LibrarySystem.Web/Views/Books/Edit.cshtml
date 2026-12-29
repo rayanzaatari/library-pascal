@@ -1,10 +1,10 @@
 ﻿@model LibrarySystem.Web.ViewModels.BookViewModel
 
 @{
-    ViewData["Title"] = "Edit Book";
+    ViewData["Title"] = L["EditBook"];
 }
 
-<h1>Edit Book</h1>
+<h1>@L["EditBook"]</h1>
 
 <hr />
 
@@ -32,7 +32,7 @@
 
             <div class="mb-3">
                 <label asp-for="Title" class="form-label">
-                    Title
+                    @L["Title"]
                 </label>
 
                 <input asp-for="Title"
@@ -44,11 +44,11 @@
 
             <div class="mb-3">
                 <label asp-for="AuthorId" class="form-label">
-                    Author
+                    @L["Author"]
                 </label>
 
                 <select asp-for="AuthorId" class="form-select">
-                    <option value="0">Select an author</option>
+                    <option value="0">@L["SelectAuthor"]</option>
 
                     @foreach (var author in ViewBag.Authors)
                     {
@@ -64,11 +64,11 @@
 
             <div class="mb-3">
                 <label asp-for="CategoryId" class="form-label">
-                    Category
+                    @L["Category"]
                 </label>
 
                 <select asp-for="CategoryId" class="form-select">
-                    <option value="0">Select a category</option>
+                    <option value="0">@L["SelectCategory"]</option>
 
                     @foreach (var category in ViewBag.Categories)
                     {
@@ -83,11 +83,11 @@
             </div>
 
             <button type="submit" class="btn btn-primary">
-                Save Changes
+                @L["SaveChanges"]
             </button>
 
             <a asp-action="Index" class="btn btn-secondary">
-                Cancel
+                @L["Cancel"]
             </a>
 
         </form>

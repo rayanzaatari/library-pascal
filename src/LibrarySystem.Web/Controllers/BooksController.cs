@@ -1,4 +1,5 @@
-﻿using LibrarySystem.Application.Authors;
+﻿using LibrarySystem.Application.Abstractions;
+using LibrarySystem.Application.Authors;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Categories;
 using LibrarySystem.Domain.Constants;
@@ -16,6 +17,7 @@ public class BooksController(
     IBookService books,
     IAuthorService authors,
     ICategoryService categories,
+    IStockMovementRepository stockMovements,
     UserManager<ApplicationUser> users,
     IStringLocalizer<SharedResource> localizer) : Controller
 {
@@ -36,13 +38,20 @@ public class BooksController(
 
     // Everyone who is logged in can view book details.
     public async Task<IActionResult> Details(
-        int id,
-        CancellationToken ct)
+    int id,
+    CancellationToken ct)
     {
         var book = await books.GetDetailsAsync(id, ct);
 
         if (book is null)
             return NotFound();
+
+        if (User.IsInRole(AppRoles.Admin) ||
+            User.IsInRole(AppRoles.Librarian))
+        {
+            ViewBag.StockMovements =
+                await stockMovements.GetByBookIdAsync(id, ct);
+        }
 
         return View(book);
     }

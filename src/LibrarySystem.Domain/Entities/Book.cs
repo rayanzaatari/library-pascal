@@ -46,7 +46,7 @@ public class Book
     public void RemoveCopies(int quantity)
     {
         EnsurePositive(quantity);
-        if (quantity > AvailableCopies) throw new DomainException("Stock_isNotEnoughAvailable");
+        if (quantity > AvailableCopies) throw new DomainException("Stock_NotEnoughAvailable");
         TotalCopies -= quantity;
         AvailableCopies -= quantity;
     }

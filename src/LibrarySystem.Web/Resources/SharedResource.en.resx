@@ -295,4 +295,108 @@
 	<data name="User_SecurityStampUpdateFailed" xml:space="preserve">
     <value>The account was updated, but session invalidation failed.</value>
 </data>
+	<data name="AdjustStock" xml:space="preserve">
+  <value>Adjust Stock</value>
+</data>
+
+	<data name="Quantity" xml:space="preserve">
+  <value>Quantity</value>
+</data>
+
+	<data name="Reason" xml:space="preserve">
+  <value>Reason</value>
+</data>
+
+	<data name="SaveChanges" xml:space="preserve">
+  <value>Save Changes</value>
+</data>
+
+	<data name="Cancel" xml:space="preserve">
+  <value>Cancel</value>
+</data>
+
+	<data name="StockUpdatedSuccessfully" xml:space="preserve">
+  <value>Stock updated successfully.</value>
+</data>
+
+	<data name="QuantityCannotBeZero" xml:space="preserve">
+  <value>Quantity cannot be zero.</value>
+</data>
+
+	<data name="StockQuantityHelp" xml:space="preserve">
+  <value>Positive numbers add copies. Negative numbers remove copies.</value>
+</data>
+	<data name="Stock_NotEnoughAvailable" xml:space="preserve">
+  <value>Not enough available copies.</value>
+</data>
+	<data name="Stock_QuantityMustBePositive" xml:space="preserve">
+  <value>Quantity must be greater than zero.</value>
+</data>
+	<data name="BookDetails" xml:space="preserve">
+  <value>Book Details</value>
+</data>
+	<data name="Title" xml:space="preserve">
+  <value>Title</value>
+</data>
+	<data name="Author" xml:space="preserve">
+  <value>Author</value>
+</data>
+	<data name="Category" xml:space="preserve">
+  <value>Category</value>
+</data>
+	<data name="TotalCopies" xml:space="preserve">
+  <value>Total Copies</value>
+</data>
+	<data name="AvailableCopies" xml:space="preserve">
+  <value>Available Copies</value>
+</data>
+	<data name="Availability" xml:space="preserve">
+  <value>Availability</value>
+</data>
+	<data name="Available" xml:space="preserve">
+  <value>Available</value>
+</data>
+	<data name="NotAvailable" xml:space="preserve">
+  <value>Not Available</value>
+</data>
+	<data name="BackToBooks" xml:space="preserve">
+  <value>Back to Books</value>
+</data>
+	<data name="StockQuantityRange" xml:space="preserve">
+  <value>Quantity must be between -10000 and 10000.</value>
+</data>
+	<data name="StockReasonRequired" xml:space="preserve">
+  <value>Reason is required.</value>
+</data>
+	<data name="StockReasonMaxLength" xml:space="preserve">
+  <value>Reason cannot exceed 500 characters.</value>
+</data>
+	<data name="EditBook" xml:space="preserve">
+  <value>Edit Book</value>
+</data>
+	<data name="SelectAuthor" xml:space="preserve">
+  <value>Select an author</value>
+</data>
+
+	<data name="SelectCategory" xml:space="preserve">
+  <value>Select a category</value>
+</data>
+	<data name="StockHistory" xml:space="preserve">
+  <value>Stock History</value>
+</data>
+
+	<data name="Date" xml:space="preserve">
+  <value>Date</value>
+</data>
+
+	<data name="ChangedBy" xml:space="preserve">
+  <value>Changed By</value>
+</data>
+
+	<data name="NoStockHistory" xml:space="preserve">
+  <value>No stock movements recorded.</value>
+</data>
+	<data name="Stock_Opening" xml:space="preserve">
+  <value>Opening stock</value>
+</data>
 </root>

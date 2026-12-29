@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Stock;
 using LibrarySystem.Application.Users;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Abstractions;
@@ -67,6 +68,7 @@ builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IStockService, StockService>();
 
 // Time provider
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
