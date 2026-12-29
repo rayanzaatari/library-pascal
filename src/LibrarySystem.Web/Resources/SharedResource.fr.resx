@@ -502,5 +502,26 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>Aucun emprunt en cours.</value>
 </data>
+	<data name="Nav_MyLoans" xml:space="preserve">
+  <value>Mes emprunts</value>
+</data>
+	<data name="Loan_NoMyLoans" xml:space="preserve">
+  <value>Vous n'avez aucun emprunt.</value>
+</data>
+	<data name="Loan_ReturnedDate" xml:space="preserve">
+  <value>Date de retour</value>
+</data>
+	<data name="Loan_Status" xml:space="preserve">
+  <value>Statut</value>
+</data>
+	<data name="Loan_Returned" xml:space="preserve">
+  <value>Retourné</value>
+</data>
+	<data name="Loan_Active" xml:space="preserve">
+  <value>En cours</value>
+</data>
+	<data name="Loan_UnknownBorrower" xml:space="preserve">
+  <value>Emprunteur inconnu</value>
+</data>
 
 </root>

@@ -54,9 +54,10 @@ public class LoanService(
 
         return Result.Ok();
     }
+
     public async Task<Result> ReturnAsync(
-    int loanId,
-    CancellationToken ct = default)
+        int loanId,
+        CancellationToken ct = default)
     {
         var loan = await loans.GetByIdAsync(loanId, ct);
 
@@ -81,8 +82,9 @@ public class LoanService(
 
         return Result.Ok();
     }
+
     public async Task<IReadOnlyList<LoanListItem>> GetOverdueAsync(
-    CancellationToken ct = default)
+        CancellationToken ct = default)
     {
         var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
 
@@ -97,8 +99,9 @@ public class LoanService(
             loan.DueAtUtc
         )).ToList();
     }
+
     public async Task<IReadOnlyList<LoanListItem>> GetActiveAsync(
-    CancellationToken ct = default)
+        CancellationToken ct = default)
     {
         var activeLoans = await loans.GetActiveAsync(ct);
 
@@ -109,6 +112,24 @@ public class LoanService(
             loan.BorrowerId,
             loan.BorrowedAtUtc,
             loan.DueAtUtc
+        )).ToList();
+    }
+
+    public async Task<IReadOnlyList<LoanListItem>> GetByBorrowerAsync(
+        string borrowerId,
+        CancellationToken ct = default)
+    {
+        var borrowerLoans = await loans.GetByBorrowerAsync(
+            borrowerId, ct);
+
+        return borrowerLoans.Select(loan => new LoanListItem(
+            loan.Id,
+            loan.BookId,
+            loan.Book.Title,
+            loan.BorrowerId,
+            loan.BorrowedAtUtc,
+            loan.DueAtUtc,
+            loan.ReturnedAtUtc
         )).ToList();
     }
 }

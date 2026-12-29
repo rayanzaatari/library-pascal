@@ -23,5 +23,9 @@ public interface ILoanRepository
     Task<IReadOnlyList<Loan>> GetActiveAsync(
     CancellationToken ct = default);
 
+    Task<IReadOnlyList<Loan>> GetByBorrowerAsync(
+    string borrowerId,
+    CancellationToken ct = default);
+
     void Add(Loan loan);
 }

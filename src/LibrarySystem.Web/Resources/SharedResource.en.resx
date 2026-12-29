@@ -502,4 +502,25 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>No active loans found.</value>
 </data>
+	<data name="Nav_MyLoans" xml:space="preserve">
+  <value>My Loans</value>
+</data>
+	<data name="Loan_NoMyLoans" xml:space="preserve">
+  <value>You have no loans.</value>
+</data>
+	<data name="Loan_ReturnedDate" xml:space="preserve">
+  <value>Returned Date</value>
+</data>
+	<data name="Loan_Status" xml:space="preserve">
+  <value>Status</value>
+</data>
+	<data name="Loan_Returned" xml:space="preserve">
+  <value>Returned</value>
+</data>
+	<data name="Loan_Active" xml:space="preserve">
+  <value>Active</value>
+</data>
+	<data name="Loan_UnknownBorrower" xml:space="preserve">
+  <value>Unknown borrower</value>
+</data>
 </root>
