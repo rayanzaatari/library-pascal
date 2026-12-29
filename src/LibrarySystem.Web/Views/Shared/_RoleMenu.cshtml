@@ -22,13 +22,11 @@
 
 @if (User.Identity?.IsAuthenticated == true)
 {
-    @* Enable Books when BooksController exists.
     <li class="nav-item">
         <a class="nav-link text-dark"
            asp-controller="Books"
            asp-action="Index">@L["Nav_Books"]</a>
     </li>
-    *@
 }
 
 @if (isAdmin || isLibrarian)
