@@ -50,15 +50,13 @@
 
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
 
-                                        <ul class="navbar-nav flex-grow-1">
+                    <ul class="navbar-nav flex-grow-1">
                         <partial name="_RoleMenu" />
                     </ul>
+
                     <div class="d-flex align-items-center gap-2">
-
                         <partial name="_LanguageSwitcher" />
-
                         <partial name="_LoginPartial" />
-
                     </div>
 
                 </div>
@@ -68,6 +66,7 @@
 
     <div class="container">
         <main role="main" class="pb-3">
+            <partial name="_Alerts" />
             @RenderBody()
         </main>
     </div>
@@ -84,9 +83,10 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-   <script src="~/js/shared/language-switcher.js" asp-append-version="true"></script>
-<script src="~/js/shared/confirm.js" asp-append-version="true"></script>
-@await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/shared/language-switcher.js" asp-append-version="true"></script>
+    <script src="~/js/shared/confirm.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 
 </body>
 </html>

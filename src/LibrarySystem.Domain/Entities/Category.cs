@@ -4,6 +4,12 @@ public class Category
 {
     private Category() { }   // used by EF Core
 
+    public void Rename(string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        Name = name.Trim();
+    }
+
     public Category(string name)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);

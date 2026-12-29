@@ -1,3 +1,7 @@
+using LibrarySystem.Application.Abstractions;
+using LibrarySystem.Application.Authors;
+using LibrarySystem.Application.Categories;
+using LibrarySystem.Infrastructure.Persistence.Repositories;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
 using LibrarySystem.Infrastructure.Identity;
@@ -45,6 +49,12 @@ builder.Services
     })
     .AddEntityFrameworkStores<LibraryDbContext>()
     .AddDefaultTokenProviders();
+
+builder.Services.AddScoped<IAuthorRepository, AuthorRepository>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<LibraryDbContext>());
+builder.Services.AddScoped<IAuthorService, AuthorService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
 
 builder.Services.ConfigureApplicationCookie(options =>
 {

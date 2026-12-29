@@ -1,4 +1,4 @@
-﻿document.addEventListener("submit", function (event) {
+document.addEventListener("submit", function (event) {
     const form = event.target.closest("form.js-confirm");
 
     if (!form) {

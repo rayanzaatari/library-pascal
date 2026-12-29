@@ -4,6 +4,11 @@ public class Author
 {
     private Author() { }    //Prevents from creating an empty author and setting data manually.
                             //but EF Core can use it later when it loads data from the database.
+    public void Rename(string fullName)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(fullName);
+        FullName = fullName.Trim();
+    }
 
     public Author(string fullName)
     {
