@@ -1,3 +1,4 @@
+using LibrarySystem.Application.Users;
 using LibrarySystem.Application.Books;
 using LibrarySystem.Application.Abstractions;
 using LibrarySystem.Application.Authors;
@@ -65,6 +66,7 @@ builder.Services.AddScoped<IUnitOfWork>(
 builder.Services.AddScoped<IAuthorService, AuthorService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBookService, BookService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 // Time provider
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
@@ -73,6 +75,11 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Account/Login";
     options.AccessDeniedPath = "/Account/AccessDenied";
+});
+
+builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+{
+    options.ValidationInterval = TimeSpan.Zero;
 });
 var app = builder.Build();
 

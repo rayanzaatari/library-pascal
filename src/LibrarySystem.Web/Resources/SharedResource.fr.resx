@@ -179,4 +179,120 @@
     <value>Un livre avec cet ISBN existe déjà.</value>
 </data>
 
+	<data name="Users_Title" xml:space="preserve">
+    <value>Gestion des utilisateurs</value>
+</data>
+
+	<data name="Users_CreateLibrarian" xml:space="preserve">
+    <value>Créer un bibliothécaire</value>
+</data>
+
+	<data name="Users_FullName" xml:space="preserve">
+    <value>Nom complet</value>
+</data>
+
+	<data name="Users_Email" xml:space="preserve">
+    <value>E-mail</value>
+</data>
+
+	<data name="Users_Role" xml:space="preserve">
+    <value>Rôle</value>
+</data>
+
+	<data name="Users_Status" xml:space="preserve">
+    <value>Statut</value>
+</data>
+
+	<data name="Users_Active" xml:space="preserve">
+    <value>Actif</value>
+</data>
+
+	<data name="Users_Inactive" xml:space="preserve">
+    <value>Inactif</value>
+</data>
+
+	<data name="Users_NoUsers" xml:space="preserve">
+    <value>Aucun utilisateur trouvé.</value>
+</data>
+<data name="Users_BackToUsers" xml:space="preserve">
+    <value>Retour aux utilisateurs</value>
+</data>
+	<data name="Users_ChangeRole" xml:space="preserve">
+    <value>Changer le rôle</value>
+</data>
+	<data name="Users_Deactivate" xml:space="preserve">
+    <value>Désactiver</value>
+</data>
+
+	<data name="Users_ConfirmDeactivate" xml:space="preserve">
+    <value>Voulez-vous vraiment désactiver cet utilisateur ?</value>
+</data>
+
+	<data name="Users_LibrarianCreated" xml:space="preserve">
+    <value>Bibliothécaire créé avec succès.</value>
+</data>
+
+	<data name="Users_RoleUpdated" xml:space="preserve">
+    <value>Le rôle de l'utilisateur a été modifié avec succès.</value>
+</data>
+
+	<data name="Users_Deactivated" xml:space="preserve">
+    <value>Utilisateur désactivé avec succès.</value>
+</data>
+
+	<data name="Users_OperationFailed" xml:space="preserve">
+    <value>Impossible de terminer l'opération.</value>
+</data>
+
+	<data name="User_FullNameRequired" xml:space="preserve">
+    <value>Le nom complet est obligatoire.</value>
+</data>
+
+	<data name="User_EmailRequired" xml:space="preserve">
+    <value>L'adresse e-mail est obligatoire.</value>
+</data>
+
+	<data name="User_PasswordRequired" xml:space="preserve">
+    <value>Le mot de passe est obligatoire.</value>
+</data>
+
+	<data name="User_DuplicateEmail" xml:space="preserve">
+    <value>Cette adresse e-mail est déjà enregistrée.</value>
+</data>
+
+	<data name="User_RoleAssignmentFailed" xml:space="preserve">
+    <value>Impossible d'attribuer le rôle de bibliothécaire.</value>
+</data>
+
+	<data name="User_InvalidRole" xml:space="preserve">
+    <value>Rôle utilisateur invalide.</value>
+</data>
+
+	<data name="User_NotFound" xml:space="preserve">
+    <value>Utilisateur introuvable.</value>
+</data>
+
+	<data name="User_CannotDemoteSelf" xml:space="preserve">
+    <value>Vous ne pouvez pas retirer votre propre rôle d'administrateur.</value>
+</data>
+
+	<data name="User_RoleChangeFailed" xml:space="preserve">
+    <value>Impossible de modifier le rôle de l'utilisateur.</value>
+</data>
+
+	<data name="User_CannotDeactivateSelf" xml:space="preserve">
+    <value>Vous ne pouvez pas désactiver votre propre compte.</value>
+</data>
+
+	<data name="User_AlreadyInactive" xml:space="preserve">
+    <value>Cet utilisateur est déjà inactif.</value>
+</data>
+
+	<data name="User_DeactivationFailed" xml:space="preserve">
+    <value>Impossible de désactiver cet utilisateur.</value>
+</data>
+
+	<data name="User_SecurityStampUpdateFailed" xml:space="preserve">
+    <value>Le compte a été mis à jour, mais l'invalidation des sessions a échoué.</value>
+</data>
 </root>

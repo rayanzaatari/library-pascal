@@ -178,4 +178,121 @@
 	<data name="Book_DuplicateIsbn" xml:space="preserve">
     <value>يوجد كتاب بهذا الرقم الدولي بالفعل.</value>
 </data>
+
+	<data name="Users_Title" xml:space="preserve">
+    <value>إدارة المستخدمين</value>
+</data>
+
+	<data name="Users_CreateLibrarian" xml:space="preserve">
+    <value>إنشاء حساب أمين مكتبة</value>
+</data>
+
+	<data name="Users_FullName" xml:space="preserve">
+    <value>الاسم الكامل</value>
+</data>
+
+	<data name="Users_Email" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+</data>
+
+	<data name="Users_Role" xml:space="preserve">
+    <value>الدور</value>
+</data>
+
+	<data name="Users_Status" xml:space="preserve">
+    <value>الحالة</value>
+</data>
+
+	<data name="Users_Active" xml:space="preserve">
+    <value>نشط</value>
+</data>
+
+	<data name="Users_Inactive" xml:space="preserve">
+    <value>غير نشط</value>
+</data>
+
+	<data name="Users_NoUsers" xml:space="preserve">
+    <value>لم يتم العثور على مستخدمين.</value>
+</data>
+	<data name="Users_BackToUsers" xml:space="preserve">
+    <value>العودة إلى المستخدمين</value>
+</data>
+	<data name="Users_ChangeRole" xml:space="preserve">
+    <value>تغيير الدور</value>
+</data>
+	<data name="Users_Deactivate" xml:space="preserve">
+    <value>تعطيل الحساب</value>
+</data>
+
+	<data name="Users_ConfirmDeactivate" xml:space="preserve">
+    <value>هل أنت متأكد من رغبتك في تعطيل هذا المستخدم؟</value>
+</data>
+
+	<data name="Users_LibrarianCreated" xml:space="preserve">
+    <value>تم إنشاء حساب أمين المكتبة بنجاح.</value>
+</data>
+
+	<data name="Users_RoleUpdated" xml:space="preserve">
+    <value>تم تغيير دور المستخدم بنجاح.</value>
+</data>
+
+	<data name="Users_Deactivated" xml:space="preserve">
+    <value>تم تعطيل حساب المستخدم بنجاح.</value>
+</data>
+
+	<data name="Users_OperationFailed" xml:space="preserve">
+    <value>تعذر إكمال العملية.</value>
+</data>
+
+	<data name="User_FullNameRequired" xml:space="preserve">
+    <value>الاسم الكامل مطلوب.</value>
+</data>
+
+	<data name="User_EmailRequired" xml:space="preserve">
+    <value>البريد الإلكتروني مطلوب.</value>
+</data>
+
+	<data name="User_PasswordRequired" xml:space="preserve">
+    <value>كلمة المرور مطلوبة.</value>
+</data>
+
+	<data name="User_DuplicateEmail" xml:space="preserve">
+    <value>هذا البريد الإلكتروني مسجل بالفعل.</value>
+</data>
+
+	<data name="User_RoleAssignmentFailed" xml:space="preserve">
+    <value>تعذر تعيين دور أمين المكتبة.</value>
+</data>
+
+	<data name="User_InvalidRole" xml:space="preserve">
+    <value>دور المستخدم غير صالح.</value>
+</data>
+
+	<data name="User_NotFound" xml:space="preserve">
+    <value>لم يتم العثور على المستخدم.</value>
+</data>
+
+	<data name="User_CannotDemoteSelf" xml:space="preserve">
+    <value>لا يمكنك إزالة دور المدير من حسابك.</value>
+</data>
+
+	<data name="User_RoleChangeFailed" xml:space="preserve">
+    <value>تعذر تغيير دور المستخدم.</value>
+</data>
+
+	<data name="User_CannotDeactivateSelf" xml:space="preserve">
+    <value>لا يمكنك تعطيل حسابك الخاص.</value>
+</data>
+
+	<data name="User_AlreadyInactive" xml:space="preserve">
+    <value>حساب هذا المستخدم معطل بالفعل.</value>
+</data>
+
+	<data name="User_DeactivationFailed" xml:space="preserve">
+    <value>تعذر تعطيل حساب المستخدم.</value>
+</data>
+
+	<data name="User_SecurityStampUpdateFailed" xml:space="preserve">
+    <value>تم تحديث الحساب، ولكن تعذر إبطال جلسات تسجيل الدخول.</value>
+</data>
 </root>
