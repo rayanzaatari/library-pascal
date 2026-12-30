@@ -83,11 +83,11 @@ public class StockController(
         {
             return NotFound();
         }
-        catch (ArgumentException ex)
+        catch (ArgumentException)
         {
             ModelState.AddModelError(
                 string.Empty,
-                ex.Message);
+                L["Stock_InvalidAdjustment"]);
 
             return View(model);
         }

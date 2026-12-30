@@ -5,7 +5,12 @@ document.addEventListener("submit", function (event) {
         return;
     }
 
-    const message = form.dataset.confirmMessage || "Are you sure?";
+    const message = form.dataset.confirmMessage;
+
+    if (!message) {
+        event.preventDefault();
+        return;
+    }
 
     if (!window.confirm(message)) {
         event.preventDefault();

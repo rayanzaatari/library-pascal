@@ -60,9 +60,6 @@
   <data name="Account_NoAccount" xml:space="preserve">
     <value>Pas de compte ?</value>
   </data>
-  <data name="Account_InvalidLogin" xml:space="preserve">
-    <value>E-mail ou mot de passe invalide.</value>
-  </data>
   <data name="Account_AccessDeniedTitle" xml:space="preserve">
     <value>Accès refusé</value>
   </data>
@@ -481,9 +478,6 @@
 	<data name="Loan_DueDate" xml:space="preserve">
   <value>Date de retour prévue</value>
 </data>
-	<data name="Common_Actions" xml:space="preserve">
-  <value>Actions</value>
-</data>
 	<data name="Loan_Return" xml:space="preserve">
   <value>Retourner</value>
 </data>
@@ -502,9 +496,7 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>Aucun emprunt en cours.</value>
 </data>
-	<data name="Nav_MyLoans" xml:space="preserve">
-  <value>Mes emprunts</value>
-</data>
+	
 	<data name="Loan_NoMyLoans" xml:space="preserve">
   <value>Vous n'avez aucun emprunt.</value>
 </data>
@@ -579,6 +571,19 @@
   <value>Veuillez sélectionner une catégorie.</value>
 </data>
 	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
+  <value>Le stock initial ne peut pas être négatif.</value>
+</data>
+	<data name="Loan_InvalidDays" xml:space="preserve">
+  <value>La durée du prêt doit être supérieure à zéro jour.</value>
+</data>
+
+	<data name="Loan_NothingToReturn" xml:space="preserve">
+  <value>Il n'y a aucun exemplaire emprunté à retourner.</value>
+</data>
+	<data name="Stock_InvalidAdjustment" xml:space="preserve">
+  <value>Ajustement du stock invalide.</value>
+</data>
+	<data name="Book_InvalidOpeningCopies" xml:space="preserve">
   <value>Le stock initial ne peut pas être négatif.</value>
 </data>
 </root>
