@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions;
+using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Application.Stock;
@@ -38,6 +39,13 @@ public class StockService(
 
         movements.Add(movement);
 
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (ConcurrencyConflictException)
+        {
+            throw new DomainException("Stock_ConcurrencyConflict");
+        }
     }
 }
