@@ -261,12 +261,58 @@ public class LoanServiceTests
                 new List<Loan>());
         }
 
+        public Task<IReadOnlyList<Loan>> GetActivePagedAsync(
+    int pageNumber,
+    int pageSize,
+    CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> CountAllActiveAsync(
+            CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IReadOnlyList<Loan>> GetOverduePagedAsync(
+            DateTime nowUtc,
+            int pageNumber,
+            int pageSize,
+            CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> CountOverdueAsync(
+            DateTime nowUtc,
+            CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<IReadOnlyList<Loan>> GetByBorrowerPagedAsync(
+            string borrowerId,
+            int pageNumber,
+            int pageSize,
+            CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> CountByBorrowerAsync(
+            string borrowerId,
+            CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
         public void Add(Loan loan)
         {
             AddedLoans.Add(loan);
         }
     }
 
+    
     // Fake Book Repository
     private class FakeBookRepository : IBookRepository
     {
@@ -294,6 +340,24 @@ public class LoanServiceTests
             throw new NotImplementedException();
         }
 
+        public Task<IReadOnlyList<BookListItem>> SearchPagedAsync(
+            string? term,
+            int? categoryId,
+            int pageNumber,
+            int pageSize,
+            CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> CountAsync(
+            string? term,
+            int? categoryId,
+            CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
+
         public Task<bool> IsbnExistsAsync(
             string isbn,
             int? exceptBookId,
@@ -307,7 +371,6 @@ public class LoanServiceTests
             Book = book;
         }
     }
-
     // Fake Unit of Work
     private class FakeUnitOfWork : IUnitOfWork
     {

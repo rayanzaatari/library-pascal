@@ -8,6 +8,18 @@ public interface IBookService
     Task<IReadOnlyList<BookListItem>> SearchAsync(
         string? term, int? categoryId, CancellationToken ct = default);
 
+    Task<IReadOnlyList<BookListItem>> SearchPagedAsync(
+    string? term,
+    int? categoryId,
+    int pageNumber,
+    int pageSize,
+    CancellationToken ct = default);
+
+    Task<int> CountAsync(
+        string? term,
+        int? categoryId,
+        CancellationToken ct = default);
+
     Task<BookDetails?> GetDetailsAsync(
         int id, CancellationToken ct = default);
 
@@ -31,6 +43,21 @@ public class BookService(
     public Task<IReadOnlyList<BookListItem>> SearchAsync(
         string? term, int? categoryId, CancellationToken ct = default) =>
         books.SearchAsync(term, categoryId, ct);
+
+    public Task<IReadOnlyList<BookListItem>> SearchPagedAsync(
+    string? term,
+    int? categoryId,
+    int pageNumber,
+    int pageSize,
+    CancellationToken ct = default) =>
+    books.SearchPagedAsync(
+        term, categoryId, pageNumber, pageSize, ct);
+
+    public Task<int> CountAsync(
+        string? term,
+        int? categoryId,
+        CancellationToken ct = default) =>
+        books.CountAsync(term, categoryId, ct);
 
     public Task<BookDetails?> GetDetailsAsync(
         int id, CancellationToken ct = default) =>

@@ -598,6 +598,31 @@
 	<data name="Book_InvalidCategory" xml:space="preserve">
   <value>The selected category does not exist.</value>
 </data>
-
-
+	<data name="Pagination_Navigation" xml:space="preserve">
+  <value>Pagination</value>
+</data>
+	<data name="Pagination_Previous" xml:space="preserve">
+  <value>Previous</value>
+</data>
+	<data name="Pagination_Next" xml:space="preserve">
+  <value>Next</value>
+</data>
+	<data name="Pagination_PageOf" xml:space="preserve">
+  <value>Page {0} of {1}</value>
+</data>
+	<data name="Dashboard_Title" xml:space="preserve">
+  <value>Library Dashboard</value>
+</data>
+	<data name="Dashboard_TotalBooks" xml:space="preserve">
+  <value>Total Books</value>
+</data>
+	<data name="Dashboard_AvailableCopies" xml:space="preserve">
+  <value>Available Copies</value>
+</data>
+	<data name="Dashboard_ActiveLoans" xml:space="preserve">
+  <value>Active Loans</value>
+</data>
+	<data name="Dashboard_OverdueLoans" xml:space="preserve">
+  <value>Overdue Loans</value>
+</data>
 </root>

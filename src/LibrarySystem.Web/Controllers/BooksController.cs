@@ -23,15 +23,37 @@ public class BooksController(
 {
     // Everyone who is logged in can browse books.
     public async Task<IActionResult> Index(
-        string? term,
-        int? categoryId,
-        CancellationToken ct)
+      string? term,
+      int? categoryId,
+      int page = 1,
+      CancellationToken ct = default)
     {
-        var results = await books.SearchAsync(term, categoryId, ct);
+        const int pageSize = 10;
+
+        page = Math.Clamp(page, 1, 100000);
+
+        var totalBooks = await books.CountAsync(term, categoryId, ct);
+
+        var totalPages = Math.Max(
+            1,
+            (int)Math.Ceiling(totalBooks / (double)pageSize));
+
+        page = Math.Min(page, totalPages);
+
+        var results = await books.SearchPagedAsync(
+            term,
+            categoryId,
+            page,
+            pageSize,
+            ct);
 
         ViewBag.Term = term;
         ViewBag.CategoryId = categoryId;
         ViewBag.Categories = await categories.ListAsync(ct);
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.TotalBooks = totalBooks;
 
         return View(results);
     }

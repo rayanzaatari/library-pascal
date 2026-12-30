@@ -5,6 +5,8 @@
 
 @{
     ViewData["Title"] = L["Nav_Books"];
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
 
     var canManage = User.IsInRole(AppRoles.Admin)
                  || User.IsInRole(AppRoles.Librarian);
@@ -138,4 +140,43 @@ else
             </tbody>
         </table>
     </div>
+
+    @if (totalPages > 1)
+    {
+        <nav aria-label="@L["Pagination_Navigation"]">
+            <ul class="pagination justify-content-center mt-4">
+
+                <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(currentPage - 1)"
+                       asp-route-term="@ViewBag.Term"
+                       asp-route-categoryId="@ViewBag.CategoryId"
+                       aria-disabled="@(currentPage <= 1 ? "true" : "false")"
+                       tabindex="@(currentPage <= 1 ? "-1" : null)">
+                        @L["Pagination_Previous"]
+                    </a>
+                </li>
+
+                <li class="page-item disabled">
+                    <span class="page-link">
+                        @L["Pagination_PageOf", FormatNumber(currentPage), FormatNumber(totalPages)]
+                    </span>
+                </li>
+
+                <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-page="@(currentPage + 1)"
+                       asp-route-term="@ViewBag.Term"
+                       asp-route-categoryId="@ViewBag.CategoryId"
+                       aria-disabled="@(currentPage >= totalPages ? "true" : "false")"
+                       tabindex="@(currentPage >= totalPages ? "-1" : null)">
+                        @L["Pagination_Next"]
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+    }
 }

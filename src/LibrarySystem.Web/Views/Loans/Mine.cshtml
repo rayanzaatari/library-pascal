@@ -4,6 +4,8 @@
 
 @{
     ViewData["Title"] = L["Nav_MyLoans"];
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
 
     var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
 
@@ -98,4 +100,52 @@ else
             }
         </tbody>
     </table>
+}
+@if (totalPages > 1)
+{
+    <nav aria-label="@L["Pagination_Navigation"]">
+        <ul class="pagination justify-content-center mt-4">
+
+            <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                @if (currentPage > 1)
+                {
+                    <a class="page-link"
+                       asp-action="Mine"
+                       asp-route-page="@(currentPage - 1)">
+                        @L["Pagination_Previous"]
+                    </a>
+                }
+                else
+                {
+                    <span class="page-link">
+                        @L["Pagination_Previous"]
+                    </span>
+                }
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link">
+                    @L["Pagination_PageOf", currentPage, totalPages]
+                </span>
+            </li>
+
+            <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                @if (currentPage < totalPages)
+                {
+                    <a class="page-link"
+                       asp-action="Mine"
+                       asp-route-page="@(currentPage + 1)">
+                        @L["Pagination_Next"]
+                    </a>
+                }
+                else
+                {
+                    <span class="page-link">
+                        @L["Pagination_Next"]
+                    </span>
+                }
+            </li>
+
+        </ul>
+    </nav>
 }
