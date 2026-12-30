@@ -60,9 +60,6 @@
   <data name="Account_NoAccount" xml:space="preserve">
     <value>Pas de compte ?</value>
   </data>
-  <data name="Account_InvalidLogin" xml:space="preserve">
-    <value>E-mail ou mot de passe invalide.</value>
-  </data>
   <data name="Account_AccessDeniedTitle" xml:space="preserve">
     <value>Accès refusé</value>
   </data>
@@ -481,9 +478,6 @@
 	<data name="Loan_DueDate" xml:space="preserve">
   <value>Date de retour prévue</value>
 </data>
-	<data name="Common_Actions" xml:space="preserve">
-  <value>Actions</value>
-</data>
 	<data name="Loan_Return" xml:space="preserve">
   <value>Retourner</value>
 </data>
@@ -502,9 +496,7 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>Aucun emprunt en cours.</value>
 </data>
-	<data name="Nav_MyLoans" xml:space="preserve">
-  <value>Mes emprunts</value>
-</data>
+	
 	<data name="Loan_NoMyLoans" xml:space="preserve">
   <value>Vous n'avez aucun emprunt.</value>
 </data>
@@ -523,5 +515,69 @@
 	<data name="Loan_UnknownBorrower" xml:space="preserve">
   <value>Emprunteur inconnu</value>
 </data>
+	<data name="Loan_ConcurrencyConflict" xml:space="preserve">
+  <value>Ce livre vient d'être emprunté par une autre personne. Veuillez réessayer.</value>
+</data>
+	<data name="Error_NotFoundTitle" xml:space="preserve">
+  <value>Page introuvable</value>
+</data>
+	<data name="Error_NotFoundMessage" xml:space="preserve">
+  <value>Désolé, la page que vous recherchez n'existe pas.</value>
+</data>
+	<data name="Book_CreateTitle" xml:space="preserve">
+  <value>Créer un livre</value>
+</data>
 
+	<data name="Book_OpeningStock" xml:space="preserve">
+  <value>Stock initial</value>
+</data>
+	<data name="Account_InvalidLogin" xml:space="preserve">
+  <value>Adresse e-mail ou mot de passe incorrect.</value>
+</data>
+	<data name="Validation_FullNameRequired" xml:space="preserve">
+  <value>Le nom complet est obligatoire.</value>
+</data>
+	<data name="Validation_FullNameMaxLength" xml:space="preserve">
+  <value>Le nom complet ne peut pas dépasser 100 caractères.</value>
+</data>
+	<data name="Validation_EmailRequired" xml:space="preserve">
+  <value>L'adresse e-mail est obligatoire.</value>
+</data>
+	<data name="Validation_PasswordRequired" xml:space="preserve">
+  <value>Le mot de passe est obligatoire.</value>
+</data>
+	<data name="Validation_PasswordMinLength" xml:space="preserve">
+  <value>Le mot de passe doit contenir au moins 8 caractères.</value>
+</data>
+	<data name="Validation_ConfirmPasswordRequired" xml:space="preserve">
+  <value>Veuillez confirmer votre mot de passe.</value>
+</data>
+	<data name="Book_IsbnRequired" xml:space="preserve">
+  <value>Le numéro ISBN est obligatoire.</value>
+</data>
+	<data name="Book_IsbnMaxLength" xml:space="preserve">
+  <value>Le numéro ISBN ne peut pas dépasser 20 caractères.</value>
+</data>
+	<data name="Book_TitleRequired" xml:space="preserve">
+  <value>Le titre du livre est obligatoire.</value>
+</data>
+	<data name="Book_TitleMaxLength" xml:space="preserve">
+  <value>Le titre du livre ne peut pas dépasser 200 caractères.</value>
+</data>
+	<data name="Book_AuthorRequired" xml:space="preserve">
+  <value>Veuillez sélectionner un auteur.</value>
+</data>
+	<data name="Book_CategoryRequired" xml:space="preserve">
+  <value>Veuillez sélectionner une catégorie.</value>
+</data>
+	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
+  <value>Le stock initial ne peut pas être négatif.</value>
+</data>
+	<data name="Loan_InvalidDays" xml:space="preserve">
+  <value>La durée du prêt doit être supérieure à zéro jour.</value>
+</data>
+
+	<data name="Loan_NothingToReturn" xml:space="preserve">
+  <value>Il n'y a aucun exemplaire emprunté à retourner.</value>
+</data>
 </root>

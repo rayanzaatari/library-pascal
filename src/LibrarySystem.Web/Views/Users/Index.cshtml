@@ -33,6 +33,7 @@
                 <td>@user.FullName</td>
                 <td>@user.Email</td>
                 <td>@L["Role_" + user.Role]</td>
+
                 <td>
                     @if (user.IsActive)
                     {
@@ -62,7 +63,8 @@
                                    name="userId"
                                    value="@user.Id" />
 
-                            <select name="newRole" class="form-select form-select-sm">
+                            <select name="newRole"
+                                    class="form-select form-select-sm">
 
                                 <option value="@AppRoles.Admin"
                                         selected="@(user.Role == AppRoles.Admin)">
@@ -81,17 +83,20 @@
 
                             </select>
 
-                            <button type="submit" class="btn btn-primary btn-sm">
+                            <button type="submit"
+                                    class="btn btn-primary btn-sm">
                                 @L["Users_ChangeRole"]
                             </button>
 
                         </form>
+
                         @if (user.IsActive)
                         {
                             <form asp-controller="Users"
                                   asp-action="Deactivate"
                                   method="post"
-                                  class="mt-2">
+                                  class="mt-2 js-confirm"
+                                  data-confirm-message="@L["Users_ConfirmDeactivate"]">
 
                                 @Html.AntiForgeryToken()
 
@@ -100,10 +105,10 @@
                                        value="@user.Id" />
 
                                 <button type="submit"
-                                        class="btn btn-danger btn-sm"
-                                        onclick="return confirm('@L["Users_ConfirmDeactivate"]');">
+                                        class="btn btn-danger btn-sm">
                                     @L["Users_Deactivate"]
                                 </button>
+
                             </form>
                         }
                     }
