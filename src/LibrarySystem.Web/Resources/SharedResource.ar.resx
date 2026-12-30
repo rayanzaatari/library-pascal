@@ -581,4 +581,17 @@
 	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
   <value>لا يمكن أن يكون المخزون الأولي سالبًا.</value>
 </data>
+	<data name="Stock_ConcurrencyConflict" xml:space="preserve">
+  <value>تم تعديل المخزون بواسطة مستخدم آخر. يرجى المحاولة مرة أخرى.</value>
+</data>
+	<data name="Book_ConcurrencyConflict" xml:space="preserve">
+  <value>تم تعديل هذا الكتاب بواسطة مستخدم آخر. يرجى المحاولة مرة أخرى.</value>
+</data>
+	<data name="Book_InvalidAuthor" xml:space="preserve">
+  <value>المؤلف المحدد غير موجود.</value>
+</data>
+
+	<data name="Book_InvalidCategory" xml:space="preserve">
+  <value>الفئة المحددة غير موجودة.</value>
+</data>
 </root>
