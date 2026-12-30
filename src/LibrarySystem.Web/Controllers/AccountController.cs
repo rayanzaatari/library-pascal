@@ -1,4 +1,5 @@
-﻿using LibrarySystem.Domain.Constants;
+﻿using Microsoft.Extensions.Localization;
+using LibrarySystem.Domain.Constants;
 using LibrarySystem.Infrastructure.Identity;
 using LibrarySystem.Web.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -9,7 +10,8 @@ namespace LibrarySystem.Web.Controllers;
 
 public class AccountController(
     UserManager<ApplicationUser> users,
-    SignInManager<ApplicationUser> signIn) : Controller
+    SignInManager<ApplicationUser> signIn,
+    IStringLocalizer<SharedResource> L) : Controller
 {
     [HttpGet, AllowAnonymous]
     public IActionResult Register() => View();
@@ -58,9 +60,8 @@ public class AccountController(
         if (user == null || !user.IsActive)
         {
             ModelState.AddModelError(
-                string.Empty,
-                "Invalid email or password.");
-
+     string.Empty,
+     L["Account_InvalidLogin"]);
             return View(model);
         }
 
@@ -78,8 +79,8 @@ public class AccountController(
         }
 
         ModelState.AddModelError(
-            string.Empty,
-            "Invalid email or password.");
+     string.Empty,
+     L["Account_InvalidLogin"]);
 
         return View(model);
     }

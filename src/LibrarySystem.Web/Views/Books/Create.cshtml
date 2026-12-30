@@ -1,10 +1,11 @@
 ﻿@model LibrarySystem.Web.ViewModels.BookViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<LibrarySystem.Web.SharedResource> L
 
 @{
-    ViewData["Title"] = "Create Book";
+    ViewData["Title"] = L["Book_CreateTitle"];
 }
 
-<h1>Create Book</h1>
+<h1>@L["Book_CreateTitle"]</h1>
 
 <hr />
 
@@ -12,6 +13,8 @@
     <div class="col-md-6">
 
         <form asp-action="Create" method="post">
+
+            @Html.AntiForgeryToken()
 
             <div asp-validation-summary="ModelOnly"
                  class="text-danger"></div>
@@ -29,7 +32,7 @@
 
             <div class="mb-3">
                 <label asp-for="Title" class="form-label">
-                    Title
+                    @L["Title"]
                 </label>
 
                 <input asp-for="Title" class="form-control" />
@@ -40,11 +43,11 @@
 
             <div class="mb-3">
                 <label asp-for="AuthorId" class="form-label">
-                    Author
+                    @L["Author"]
                 </label>
 
                 <select asp-for="AuthorId" class="form-select">
-                    <option value="0">Select an author</option>
+                    <option value="0">@L["SelectAuthor"]</option>
 
                     @foreach (var author in ViewBag.Authors)
                     {
@@ -60,11 +63,11 @@
 
             <div class="mb-3">
                 <label asp-for="CategoryId" class="form-label">
-                    Category
+                    @L["Category"]
                 </label>
 
                 <select asp-for="CategoryId" class="form-select">
-                    <option value="0">Select a category</option>
+                    <option value="0">@L["SelectCategory"]</option>
 
                     @foreach (var category in ViewBag.Categories)
                     {
@@ -80,7 +83,7 @@
 
             <div class="mb-3">
                 <label asp-for="OpeningCopies" class="form-label">
-                    Opening Stock
+                    @L["Book_OpeningStock"]
                 </label>
 
                 <input asp-for="OpeningCopies"
@@ -93,12 +96,12 @@
             </div>
 
             <button type="submit" class="btn btn-primary">
-                Create
+                @L["Common_Create"]
             </button>
 
             <a asp-action="Index"
                class="btn btn-secondary">
-                Cancel
+                @L["Common_Cancel"]
             </a>
 
         </form>

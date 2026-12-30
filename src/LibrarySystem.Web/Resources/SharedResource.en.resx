@@ -532,4 +532,50 @@
 	<data name="Error_NotFoundMessage" xml:space="preserve">
   <value>Sorry, the page you are looking for does not exist.</value>
 </data>
+	<data name="Book_CreateTitle" xml:space="preserve">
+  <value>Create Book</value>
+</data>
+
+	<data name="Book_OpeningStock" xml:space="preserve">
+  <value>Opening Stock</value>
+</data>
+	<data name="Validation_FullNameRequired" xml:space="preserve">
+  <value>Full name is required.</value>
+</data>
+	<data name="Validation_FullNameMaxLength" xml:space="preserve">
+  <value>Full name cannot exceed 100 characters.</value>
+</data>
+	<data name="Validation_EmailRequired" xml:space="preserve">
+  <value>Email is required.</value>
+</data>
+	<data name="Validation_PasswordRequired" xml:space="preserve">
+  <value>Password is required.</value>
+</data>
+	<data name="Validation_PasswordMinLength" xml:space="preserve">
+  <value>Password must contain at least 8 characters.</value>
+</data>
+	<data name="Validation_ConfirmPasswordRequired" xml:space="preserve">
+  <value>Please confirm your password.</value>
+</data>
+	<data name="Book_IsbnRequired" xml:space="preserve">
+  <value>ISBN is required.</value>
+</data>
+	<data name="Book_IsbnMaxLength" xml:space="preserve">
+  <value>ISBN cannot exceed 20 characters.</value>
+</data>
+	<data name="Book_TitleRequired" xml:space="preserve">
+  <value>Book title is required.</value>
+</data>
+	<data name="Book_TitleMaxLength" xml:space="preserve">
+  <value>Book title cannot exceed 200 characters.</value>
+</data>
+	<data name="Book_AuthorRequired" xml:space="preserve">
+  <value>Please select an author.</value>
+</data>
+	<data name="Book_CategoryRequired" xml:space="preserve">
+  <value>Please select a category.</value>
+</data>
+	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
+  <value>Opening copies cannot be negative.</value>
+</data>
 </root>

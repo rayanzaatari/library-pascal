@@ -125,5 +125,11 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+if (!app.Environment.IsEnvironment("Testing"))
+{
 await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
+}
+
 app.Run();
+
+public partial class Program { }
