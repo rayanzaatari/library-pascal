@@ -573,6 +573,7 @@
 	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
   <value>Le stock initial ne peut pas être négatif.</value>
 </data>
+
 	<data name="Loan_InvalidDays" xml:space="preserve">
   <value>La durée du prêt doit être supérieure à zéro jour.</value>
 </data>
@@ -582,5 +583,19 @@
 </data>
 	<data name="Book_NoBooksFound" xml:space="preserve">
   <value>Aucun livre trouvé.</value>
+</data>
+	<data name="Stock_ConcurrencyConflict" xml:space="preserve">
+  <value>Le stock a été modifié par un autre utilisateur. Veuillez réessayer.</value>
+</data>
+	<data name="Book_ConcurrencyConflict" xml:space="preserve">
+  <value>Ce livre a été modifié par un autre utilisateur. Veuillez réessayer.</value>
+</data>
+	<data name="Book_InvalidAuthor" xml:space="preserve">
+  <value>L'auteur sélectionné n'existe pas.</value>
+</data>
+
+	<data name="Book_InvalidCategory" xml:space="preserve">
+  <value>La catégorie sélectionnée n'existe pas.</value>
+
 </data>
 </root>
