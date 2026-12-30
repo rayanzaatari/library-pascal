@@ -76,9 +76,25 @@ public class LoansController(
 
     [HttpGet]
     [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
-    public async Task<IActionResult> Active(CancellationToken ct)
+    public async Task<IActionResult> Active(
+     int page = 1,
+     CancellationToken ct = default)
     {
-        var loans = await loanService.GetActiveAsync(ct);
+        const int pageSize = 10;
+
+        page = Math.Clamp(page, 1, 100000);
+
+        var totalLoans = await loanService.CountAllActiveAsync(ct);
+
+        var totalPages = Math.Max(
+            1,
+            (int)Math.Ceiling(totalLoans / (double)pageSize));
+
+        page = Math.Min(page, totalPages);
+
+        var loans = await loanService.GetActivePagedAsync(
+            page, pageSize, ct);
+
         var users = await userService.GetAllAsync(ct);
 
         var result = loans.Select(loan =>
@@ -93,15 +109,35 @@ public class LoansController(
                     : $"{borrower.FullName} ({borrower.Email})"
             };
         }).ToList();
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.TotalLoans = totalLoans;
 
         return View(result);
     }
 
     [HttpGet]
     [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
-    public async Task<IActionResult> Overdue(CancellationToken ct)
+    public async Task<IActionResult> Overdue(
+    int page = 1,
+    CancellationToken ct = default)
     {
-        var loans = await loanService.GetOverdueAsync(ct);
+        const int pageSize = 10;
+
+        page = Math.Clamp(page, 1, 100000);
+
+        var totalLoans = await loanService.CountOverdueAsync(ct);
+
+        var totalPages = Math.Max(
+            1,
+            (int)Math.Ceiling(totalLoans / (double)pageSize));
+
+        page = Math.Min(page, totalPages);
+
+        var loans = await loanService.GetOverduePagedAsync(
+            page, pageSize, ct);
+
         var users = await userService.GetAllAsync(ct);
 
         var result = loans.Select(loan =>
@@ -116,6 +152,10 @@ public class LoansController(
                     : $"{borrower.FullName} ({borrower.Email})"
             };
         }).ToList();
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.TotalLoans = totalLoans;
 
         return View(result);
     }
@@ -143,7 +183,9 @@ public class LoansController(
 
     [HttpGet]
     [Authorize(Roles = AppRoles.Borrower)]
-    public async Task<IActionResult> Mine(CancellationToken ct)
+    public async Task<IActionResult> Mine(
+    int page = 1,
+    CancellationToken ct = default)
     {
         var borrowerId = User.FindFirstValue(
             ClaimTypes.NameIdentifier);
@@ -151,8 +193,28 @@ public class LoansController(
         if (string.IsNullOrWhiteSpace(borrowerId))
             return Challenge();
 
-        var loans = await loanService.GetByBorrowerAsync(
+        const int pageSize = 10;
+
+        page = Math.Clamp(page, 1, 100000);
+
+        var totalLoans = await loanService.CountByBorrowerAsync(
             borrowerId, ct);
+
+        var totalPages = Math.Max(
+            1,
+            (int)Math.Ceiling(totalLoans / (double)pageSize));
+
+        page = Math.Min(page, totalPages);
+
+        var loans = await loanService.GetByBorrowerPagedAsync(
+            borrowerId,
+            page,
+            pageSize,
+            ct);
+
+        ViewBag.CurrentPage = page;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.TotalLoans = totalLoans;
 
         return View(loans);
     }
