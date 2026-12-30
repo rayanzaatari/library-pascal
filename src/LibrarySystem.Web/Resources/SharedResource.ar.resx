@@ -582,4 +582,7 @@
 	<data name="Loan_NothingToReturn" xml:space="preserve">
   <value>لا توجد نسخ مستعارة لإرجاعها.</value>
 </data>
+	<data name="Book_NoBooksFound" xml:space="preserve">
+  <value>لم يتم العثور على كتب.</value>
+</data>
 </root>

@@ -580,4 +580,7 @@
 	<data name="Loan_NothingToReturn" xml:space="preserve">
   <value>There are no borrowed copies to return.</value>
 </data>
+	<data name="Book_NoBooksFound" xml:space="preserve">
+  <value>No books found.</value>
+</data>
 </root>
