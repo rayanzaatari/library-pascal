@@ -1,4 +1,5 @@
-﻿@using LibrarySystem.Application.Books
+﻿@using System.Globalization
+@using LibrarySystem.Application.Books
 @using LibrarySystem.Domain.Constants
 @model IReadOnlyList<BookListItem>
 
@@ -7,6 +8,26 @@
 
     var canManage = User.IsInRole(AppRoles.Admin)
                  || User.IsInRole(AppRoles.Librarian);
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    string FormatNumber(int number)
+    {
+        var formatted = number.ToString(CultureInfo.CurrentCulture);
+
+        if (isArabic)
+        {
+            const string western = "0123456789";
+            const string arabic = "٠١٢٣٤٥٦٧٨٩";
+
+            for (int i = 0; i < western.Length; i++)
+            {
+                formatted = formatted.Replace(western[i], arabic[i]);
+            }
+        }
+
+        return formatted;
+    }
+
 }
 
 <h1>@L["Nav_Books"]</h1>
@@ -80,7 +101,11 @@
                 <td>@book.Title</td>
                 <td>@book.AuthorName</td>
                 <td>@book.CategoryName</td>
-                <td>@book.AvailableCopies / @book.TotalCopies</td>
+                <td>
+                    <span dir="ltr">
+                        @FormatNumber(book.AvailableCopies) / @FormatNumber(book.TotalCopies)
+                    </span>
+                </td>
 
                 <td>
                     <a asp-action="Details"
