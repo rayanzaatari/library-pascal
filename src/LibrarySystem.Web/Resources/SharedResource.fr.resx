@@ -580,4 +580,10 @@
 	<data name="Loan_NothingToReturn" xml:space="preserve">
   <value>Il n'y a aucun exemplaire emprunté à retourner.</value>
 </data>
+	<data name="Stock_InvalidAdjustment" xml:space="preserve">
+  <value>Ajustement du stock invalide.</value>
+</data>
+	<data name="Book_InvalidOpeningCopies" xml:space="preserve">
+  <value>Le stock initial ne peut pas être négatif.</value>
+</data>
 </root>

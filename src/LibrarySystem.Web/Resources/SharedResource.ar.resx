@@ -582,4 +582,10 @@
 	<data name="Loan_NothingToReturn" xml:space="preserve">
   <value>لا توجد نسخ مستعارة لإرجاعها.</value>
 </data>
+	<data name="Stock_InvalidAdjustment" xml:space="preserve">
+  <value>تعديل المخزون غير صالح.</value>
+</data>
+	<data name="Book_InvalidOpeningCopies" xml:space="preserve">
+  <value>لا يمكن أن يكون المخزون الأولي سالبًا.</value>
+</data>
 </root>
