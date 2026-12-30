@@ -1,4 +1,5 @@
-﻿@using LibrarySystem.Application.Books
+﻿@using System.Globalization
+@using LibrarySystem.Application.Books
 @using LibrarySystem.Domain.Constants
 @model IReadOnlyList<BookListItem>
 
@@ -7,6 +8,26 @@
 
     var canManage = User.IsInRole(AppRoles.Admin)
                  || User.IsInRole(AppRoles.Librarian);
+
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    string FormatNumber(int number)
+    {
+        var formatted = number.ToString(CultureInfo.CurrentCulture);
+
+        if (isArabic)
+        {
+            const string western = "0123456789";
+            const string arabic = "٠١٢٣٤٥٦٧٨٩";
+
+            for (int i = 0; i < western.Length; i++)
+            {
+                formatted = formatted.Replace(western[i], arabic[i]);
+            }
+        }
+
+        return formatted;
+    }
 }
 
 <h1>@L["Nav_Books"]</h1>
@@ -60,45 +81,61 @@
 
 </form>
 
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>ISBN</th>
-            <th>@L["Title"]</th>
-            <th>@L["Author"]</th>
-            <th>@L["Category"]</th>
-            <th>@L["Available"]</th>
-            <th>@L["Actions"]</th>
-        </tr>
-    </thead>
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        @L["Book_NoBooksFound"]
+    </div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>ISBN</th>
+                    <th>@L["Title"]</th>
+                    <th>@L["Author"]</th>
+                    <th>@L["Category"]</th>
+                    <th>@L["Available"]</th>
+                    <th>@L["Actions"]</th>
+                </tr>
+            </thead>
 
-    <tbody>
-        @foreach (var book in Model)
-        {
-            <tr>
-                <td>@book.Isbn</td>
-                <td>@book.Title</td>
-                <td>@book.AuthorName</td>
-                <td>@book.CategoryName</td>
-                <td>@book.AvailableCopies / @book.TotalCopies</td>
+            <tbody>
+                @foreach (var book in Model)
+                {
+                    <tr>
+                        <td>@book.Isbn</td>
+                        <td>@book.Title</td>
+                        <td>@book.AuthorName</td>
+                        <td>@book.CategoryName</td>
 
-                <td>
-                    <a asp-action="Details"
-                       asp-route-id="@book.Id"
-                       class="btn btn-sm btn-outline-primary">
-                        @L["Details"]
-                    </a>
+                        <td>
+                            <span dir="ltr">
+                                @FormatNumber(book.AvailableCopies) / @FormatNumber(book.TotalCopies)
+                            </span>
+                        </td>
 
-                    @if (canManage)
-                    {
-                        <a asp-action="Edit"
-                           asp-route-id="@book.Id"
-                           class="btn btn-sm btn-outline-secondary">
-                            @L["Common_Edit"]
-                        </a>
-                    }
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@book.Id"
+                               class="btn btn-sm btn-outline-primary">
+                                @L["Details"]
+                            </a>
+
+                            @if (canManage)
+                            {
+                                <a asp-action="Edit"
+                                   asp-route-id="@book.Id"
+                                   class="btn btn-sm btn-outline-secondary ms-2">
+                                    @L["Common_Edit"]
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

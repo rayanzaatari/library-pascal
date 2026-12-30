@@ -9,6 +9,8 @@ public class LoanService(
     IUnitOfWork unitOfWork,
     TimeProvider timeProvider) : ILoanService
 {
+    private const int MaxActiveLoans = 3;
+    private const int LoanDurationDays = 14;
     public async Task<Result> IssueAsync(
         int bookId,
         string borrowerId,
@@ -28,7 +30,7 @@ public class LoanService(
         var activeCount =
             await loans.CountActiveAsync(borrowerId, ct);
 
-        if (activeCount >= 3)
+        if (activeCount >= MaxActiveLoans)
             return Result.Fail("Loan_MaxActiveReached");
 
         var alreadyBorrowed =
@@ -41,16 +43,23 @@ public class LoanService(
         var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
 
         var loan = new Loan(
-            bookId,
-            borrowerId,
-            nowUtc,
-            14);
+                    bookId,
+                    borrowerId,
+                    nowUtc,
+                    LoanDurationDays);
 
         book.CheckOut();
 
         loans.Add(loan);
 
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (ConcurrencyConflictException)
+        {
+            return Result.Fail("Loan_ConcurrencyConflict");
+        }
 
         return Result.Ok();
     }
@@ -78,7 +87,14 @@ public class LoanService(
 
         book.CheckIn();
 
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (ConcurrencyConflictException)
+        {
+            return Result.Fail("Loan_ConcurrencyConflict");
+        }
 
         return Result.Ok();
     }

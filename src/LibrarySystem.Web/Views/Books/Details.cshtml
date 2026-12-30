@@ -8,6 +8,58 @@
 
     var canManage = User.IsInRole(AppRoles.Admin)
                  || User.IsInRole(AppRoles.Librarian);
+
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    string ToArabicDigits(string text)
+    {
+        if (!isArabic)
+            return text;
+
+        const string western = "0123456789";
+        const string arabic = "٠١٢٣٤٥٦٧٨٩";
+
+        for (int i = 0; i < western.Length; i++)
+        {
+            text = text.Replace(western[i], arabic[i]);
+        }
+
+        return text;
+    }
+
+    string FormatNumber(int number)
+    {
+        return ToArabicDigits(
+            number.ToString(CultureInfo.CurrentCulture));
+    }
+
+    string FormatQuantity(int quantity)
+    {
+        var formatted = quantity > 0
+            ? "+" + quantity.ToString(CultureInfo.CurrentCulture)
+            : quantity.ToString(CultureInfo.CurrentCulture);
+
+        return ToArabicDigits(formatted);
+    }
+
+    string FormatDateTime(DateTime date)
+    {
+        var localDate = date.ToLocalTime();
+
+        if (isArabic)
+        {
+            var formatted = localDate.ToString(
+                "dd/MM/yyyy hh:mm",
+                CultureInfo.CurrentCulture);
+
+            formatted += localDate.Hour < 12 ? " ص" : " م";
+
+            return ToArabicDigits(formatted);
+        }
+
+        return localDate.ToString(
+            "g", CultureInfo.CurrentCulture);
+    }
 }
 
 <h1>@L["BookDetails"]</h1>
@@ -34,11 +86,13 @@
             <dd class="col-sm-9">@Model.CategoryName</dd>
 
             <dt class="col-sm-3">@L["TotalCopies"]</dt>
-            <dd class="col-sm-9">@Model.TotalCopies</dd>
+            <dd class="col-sm-9">
+                @FormatNumber(Model.TotalCopies)
+            </dd>
 
             <dt class="col-sm-3">@L["AvailableCopies"]</dt>
             <dd class="col-sm-9">
-                @Model.AvailableCopies
+                @FormatNumber(Model.AvailableCopies)
             </dd>
 
             <dt class="col-sm-3">@L["Availability"]</dt>
@@ -62,6 +116,7 @@
         </dl>
 
         <hr />
+
         @if (canManage)
         {
             var movements =
@@ -88,7 +143,9 @@
                             {
                                 <tr>
                                     <td>
-                                        @(movement.Quantity > 0 ? "+" : "")@movement.Quantity
+                                        <span dir="ltr">
+                                            @FormatQuantity(movement.Quantity)
+                                        </span>
                                     </td>
 
                                     <td>
@@ -98,8 +155,9 @@
                                     </td>
 
                                     <td>
-                                        @movement.CreatedAtUtc.ToLocalTime().ToString(
-                                            "g", CultureInfo.CurrentCulture)
+                                        <span dir="ltr">
+                                            @FormatDateTime(movement.CreatedAtUtc)
+                                        </span>
                                     </td>
 
                                     <td>@movement.CreatedByUserId</td>

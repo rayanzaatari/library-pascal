@@ -481,9 +481,7 @@
 	<data name="Loan_DueDate" xml:space="preserve">
   <value>تاريخ الإرجاع المتوقع</value>
 </data>
-	<data name="Common_Actions" xml:space="preserve">
-  <value>الإجراءات</value>
-</data>
+
 	<data name="Loan_Return" xml:space="preserve">
   <value>إرجاع</value>
 </data>
@@ -502,9 +500,7 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>لا توجد إعارات نشطة.</value>
 </data>
-	<data name="Nav_MyLoans" xml:space="preserve">
-  <value>إعاراتي</value>
-</data>
+	
 	<data name="Loan_NoMyLoans" xml:space="preserve">
   <value>ليس لديك أي إعارات.</value>
 </data>
@@ -522,5 +518,71 @@
 </data>
 	<data name="Loan_UnknownBorrower" xml:space="preserve">
   <value>مستعير غير معروف</value>
+</data>
+	<data name="Loan_ConcurrencyConflict" xml:space="preserve">
+  <value>تمت استعارة هذا الكتاب للتو من قبل شخص آخر. يرجى المحاولة مرة أخرى.</value>
+</data>
+	<data name="Error_NotFoundTitle" xml:space="preserve">
+  <value>الصفحة غير موجودة</value>
+</data>
+	<data name="Error_NotFoundMessage" xml:space="preserve">
+  <value>عذراً، الصفحة التي تبحث عنها غير موجودة.</value>
+</data>
+	<data name="Book_CreateTitle" xml:space="preserve">
+  <value>إضافة كتاب</value>
+</data>
+
+	<data name="Book_OpeningStock" xml:space="preserve">
+  <value>المخزون الأولي</value>
+</data>
+	
+	<data name="Validation_FullNameRequired" xml:space="preserve">
+  <value>الاسم الكامل مطلوب.</value>
+</data>
+	<data name="Validation_FullNameMaxLength" xml:space="preserve">
+  <value>يجب ألا يتجاوز الاسم الكامل 100 حرف.</value>
+</data>
+	<data name="Validation_EmailRequired" xml:space="preserve">
+  <value>البريد الإلكتروني مطلوب.</value>
+</data>
+	<data name="Validation_PasswordRequired" xml:space="preserve">
+  <value>كلمة المرور مطلوبة.</value>
+</data>
+	<data name="Validation_PasswordMinLength" xml:space="preserve">
+  <value>يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل.</value>
+</data>
+	<data name="Validation_ConfirmPasswordRequired" xml:space="preserve">
+  <value>يرجى تأكيد كلمة المرور.</value>
+</data>
+	<data name="Book_IsbnRequired" xml:space="preserve">
+  <value>رقم ISBN مطلوب.</value>
+</data>
+	<data name="Book_IsbnMaxLength" xml:space="preserve">
+  <value>يجب ألا يتجاوز رقم ISBN عشرين حرفًا.</value>
+</data>
+	<data name="Book_TitleRequired" xml:space="preserve">
+  <value>عنوان الكتاب مطلوب.</value>
+</data>
+	<data name="Book_TitleMaxLength" xml:space="preserve">
+  <value>يجب ألا يتجاوز عنوان الكتاب 200 حرف.</value>
+</data>
+	<data name="Book_AuthorRequired" xml:space="preserve">
+  <value>يرجى اختيار مؤلف.</value>
+</data>
+	<data name="Book_CategoryRequired" xml:space="preserve">
+  <value>يرجى اختيار فئة.</value>
+</data>
+	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
+  <value>لا يمكن أن يكون المخزون الأولي سالبًا.</value>
+</data>
+	<data name="Loan_InvalidDays" xml:space="preserve">
+  <value>يجب أن تكون مدة الإعارة أكبر من صفر يوم.</value>
+</data>
+
+	<data name="Loan_NothingToReturn" xml:space="preserve">
+  <value>لا توجد نسخ مستعارة لإرجاعها.</value>
+</data>
+	<data name="Book_NoBooksFound" xml:space="preserve">
+  <value>لم يتم العثور على كتب.</value>
 </data>
 </root>
