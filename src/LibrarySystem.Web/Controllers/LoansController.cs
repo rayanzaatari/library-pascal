@@ -5,8 +5,8 @@ using LibrarySystem.Domain.Constants;
 using LibrarySystem.Web.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Localization;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Localization;
 using System.Security.Claims;
 
 namespace LibrarySystem.Web.Controllers;
@@ -18,6 +18,8 @@ public class LoansController(
     IBookService bookService,
     IStringLocalizer<SharedResource> L) : Controller
 {
+    private const int PageSize = 10;
+
     [HttpGet]
     [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Issue(CancellationToken ct)
@@ -69,7 +71,8 @@ public class LoansController(
             return View(model);
         }
 
-        TempData["Success"] = L["Loan_IssuedSuccessfully"].Value;
+        TempData["Success"] =
+            L["Loan_IssuedSuccessfully"].Value;
 
         return RedirectToAction(nameof(Issue));
     }
@@ -77,42 +80,22 @@ public class LoansController(
     [HttpGet]
     [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Active(
-     int page = 1,
-     CancellationToken ct = default)
+        int page = 1,
+        CancellationToken ct = default)
     {
-        const int pageSize = 10;
+        var totalLoans =
+            await loanService.CountAllActiveAsync(ct);
 
-        page = Math.Clamp(page, 1, 100000);
-
-        var totalLoans = await loanService.CountAllActiveAsync(ct);
-
-        var totalPages = Math.Max(
-            1,
-            (int)Math.Ceiling(totalLoans / (double)pageSize));
-
-        page = Math.Min(page, totalPages);
+        var (currentPage, totalPages) =
+            CalculatePagination(page, totalLoans, PageSize);
 
         var loans = await loanService.GetActivePagedAsync(
-            page, pageSize, ct);
+            currentPage, PageSize, ct);
 
-        var users = await userService.GetAllAsync(ct);
+        var result = await AddBorrowerNamesAsync(loans, ct);
 
-        var result = loans.Select(loan =>
-        {
-            var borrower = users.FirstOrDefault(
-                u => u.Id == loan.BorrowerId);
-
-            return loan with
-            {
-                BorrowerDisplayName = borrower is null
-                    ? L["Loan_UnknownBorrower"].Value
-                    : $"{borrower.FullName} ({borrower.Email})"
-            };
-        }).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages;
-        ViewBag.TotalLoans = totalLoans;
+        SetPaginationViewBag(
+            currentPage, totalPages, totalLoans);
 
         return View(result);
     }
@@ -120,42 +103,22 @@ public class LoansController(
     [HttpGet]
     [Authorize(Roles = $"{AppRoles.Admin},{AppRoles.Librarian}")]
     public async Task<IActionResult> Overdue(
-    int page = 1,
-    CancellationToken ct = default)
+        int page = 1,
+        CancellationToken ct = default)
     {
-        const int pageSize = 10;
+        var totalLoans =
+            await loanService.CountOverdueAsync(ct);
 
-        page = Math.Clamp(page, 1, 100000);
-
-        var totalLoans = await loanService.CountOverdueAsync(ct);
-
-        var totalPages = Math.Max(
-            1,
-            (int)Math.Ceiling(totalLoans / (double)pageSize));
-
-        page = Math.Min(page, totalPages);
+        var (currentPage, totalPages) =
+            CalculatePagination(page, totalLoans, PageSize);
 
         var loans = await loanService.GetOverduePagedAsync(
-            page, pageSize, ct);
+            currentPage, PageSize, ct);
 
-        var users = await userService.GetAllAsync(ct);
+        var result = await AddBorrowerNamesAsync(loans, ct);
 
-        var result = loans.Select(loan =>
-        {
-            var borrower = users.FirstOrDefault(
-                u => u.Id == loan.BorrowerId);
-
-            return loan with
-            {
-                BorrowerDisplayName = borrower is null
-                    ? L["Loan_UnknownBorrower"].Value
-                    : $"{borrower.FullName} ({borrower.Email})"
-            };
-        }).ToList();
-
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages;
-        ViewBag.TotalLoans = totalLoans;
+        SetPaginationViewBag(
+            currentPage, totalPages, totalLoans);
 
         return View(result);
     }
@@ -175,7 +138,8 @@ public class LoansController(
         }
         else
         {
-            TempData["Success"] = L["Loan_ReturnedSuccessfully"].Value;
+            TempData["Success"] =
+                L["Loan_ReturnedSuccessfully"].Value;
         }
 
         return RedirectToAction(nameof(Active));
@@ -184,8 +148,8 @@ public class LoansController(
     [HttpGet]
     [Authorize(Roles = AppRoles.Borrower)]
     public async Task<IActionResult> Mine(
-    int page = 1,
-    CancellationToken ct = default)
+        int page = 1,
+        CancellationToken ct = default)
     {
         var borrowerId = User.FindFirstValue(
             ClaimTypes.NameIdentifier);
@@ -193,30 +157,69 @@ public class LoansController(
         if (string.IsNullOrWhiteSpace(borrowerId))
             return Challenge();
 
-        const int pageSize = 10;
+        var totalLoans =
+            await loanService.CountByBorrowerAsync(
+                borrowerId, ct);
 
-        page = Math.Clamp(page, 1, 100000);
-
-        var totalLoans = await loanService.CountByBorrowerAsync(
-            borrowerId, ct);
-
-        var totalPages = Math.Max(
-            1,
-            (int)Math.Ceiling(totalLoans / (double)pageSize));
-
-        page = Math.Min(page, totalPages);
+        var (currentPage, totalPages) =
+            CalculatePagination(page, totalLoans, PageSize);
 
         var loans = await loanService.GetByBorrowerPagedAsync(
             borrowerId,
-            page,
-            pageSize,
+            currentPage,
+            PageSize,
             ct);
 
-        ViewBag.CurrentPage = page;
-        ViewBag.TotalPages = totalPages;
-        ViewBag.TotalLoans = totalLoans;
+        SetPaginationViewBag(
+            currentPage, totalPages, totalLoans);
 
         return View(loans);
+    }
+
+    private async Task<IReadOnlyList<LoanListItem>> AddBorrowerNamesAsync(
+        IReadOnlyList<LoanListItem> loans,
+        CancellationToken ct)
+    {
+        var users = await userService.GetAllAsync(ct);
+
+        return loans.Select(loan =>
+        {
+            var borrower = users.FirstOrDefault(
+                u => u.Id == loan.BorrowerId);
+
+            return loan with
+            {
+                BorrowerDisplayName = borrower is null
+                    ? L["Loan_UnknownBorrower"].Value
+                    : $"{borrower.FullName} ({borrower.Email})"
+            };
+        }).ToList();
+    }
+
+    private static (int Page, int TotalPages) CalculatePagination(
+        int page,
+        int totalItems,
+        int pageSize)
+    {
+        page = Math.Clamp(page, 1, 100000);
+
+        var totalPages = Math.Max(
+            1,
+            (int)Math.Ceiling(totalItems / (double)pageSize));
+
+        page = Math.Min(page, totalPages);
+
+        return (page, totalPages);
+    }
+
+    private void SetPaginationViewBag(
+        int currentPage,
+        int totalPages,
+        int totalLoans)
+    {
+        ViewBag.CurrentPage = currentPage;
+        ViewBag.TotalPages = totalPages;
+        ViewBag.TotalLoans = totalLoans;
     }
 
     private async Task LoadDropdowns(CancellationToken ct)
@@ -224,7 +227,9 @@ public class LoansController(
         var users = await userService.GetAllAsync(ct);
 
         ViewBag.Borrowers = users
-            .Where(u => u.Role == AppRoles.Borrower && u.IsActive)
+            .Where(u =>
+                u.Role == AppRoles.Borrower &&
+                u.IsActive)
             .Select(u => new SelectListItem
             {
                 Value = u.Id,
@@ -240,7 +245,8 @@ public class LoansController(
             .Select(b => new SelectListItem
             {
                 Value = b.Id.ToString(),
-                Text = $"{b.Title} ({L["AvailableCopiesCount", b.AvailableCopies]})"
+                Text =
+                    $"{b.Title} ({L["AvailableCopiesCount", b.AvailableCopies]})"
             })
             .ToList();
     }

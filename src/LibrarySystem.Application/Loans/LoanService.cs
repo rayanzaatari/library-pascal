@@ -11,6 +11,7 @@ public class LoanService(
 {
     private const int MaxActiveLoans = 3;
     private const int LoanDurationDays = 14;
+
     public async Task<Result> IssueAsync(
         int bookId,
         string borrowerId,
@@ -43,10 +44,10 @@ public class LoanService(
         var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
 
         var loan = new Loan(
-                    bookId,
-                    borrowerId,
-                    nowUtc,
-                    LoanDurationDays);
+            bookId,
+            borrowerId,
+            nowUtc,
+            LoanDurationDays);
 
         book.CheckOut();
 
@@ -106,47 +107,7 @@ public class LoanService(
 
         var overdueLoans = await loans.GetOverdueAsync(nowUtc, ct);
 
-        return overdueLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc
-        )).ToList();
-    }
-
-    public async Task<IReadOnlyList<LoanListItem>> GetActiveAsync(
-        CancellationToken ct = default)
-    {
-        var activeLoans = await loans.GetActiveAsync(ct);
-
-        return activeLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc
-        )).ToList();
-    }
-
-    public async Task<IReadOnlyList<LoanListItem>> GetByBorrowerAsync(
-        string borrowerId,
-        CancellationToken ct = default)
-    {
-        var borrowerLoans = await loans.GetByBorrowerAsync(
-            borrowerId, ct);
-
-        return borrowerLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc,
-            loan.ReturnedAtUtc
-        )).ToList();
+        return overdueLoans.Select(ToLoanListItem).ToList();
     }
 
     // Active loans pagination
@@ -158,14 +119,7 @@ public class LoanService(
         var activeLoans = await loans.GetActivePagedAsync(
             pageNumber, pageSize, ct);
 
-        return activeLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc
-        )).ToList();
+        return activeLoans.Select(ToLoanListItem).ToList();
     }
 
     public Task<int> CountAllActiveAsync(
@@ -183,14 +137,7 @@ public class LoanService(
         var overdueLoans = await loans.GetOverduePagedAsync(
             nowUtc, pageNumber, pageSize, ct);
 
-        return overdueLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc
-        )).ToList();
+        return overdueLoans.Select(ToLoanListItem).ToList();
     }
 
     public Task<int> CountOverdueAsync(
@@ -211,19 +158,25 @@ public class LoanService(
         var borrowerLoans = await loans.GetByBorrowerPagedAsync(
             borrowerId, pageNumber, pageSize, ct);
 
-        return borrowerLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc,
-            loan.ReturnedAtUtc
-        )).ToList();
+        return borrowerLoans.Select(ToLoanListItem).ToList();
     }
 
     public Task<int> CountByBorrowerAsync(
         string borrowerId,
         CancellationToken ct = default) =>
         loans.CountByBorrowerAsync(borrowerId, ct);
+
+    // Convert Loan entity to LoanListItem
+    private static LoanListItem ToLoanListItem(Loan loan)
+    {
+        return new LoanListItem(
+            loan.Id,
+            loan.BookId,
+            loan.Book?.Title ?? string.Empty,
+            loan.BorrowerId,
+            loan.BorrowedAtUtc,
+            loan.DueAtUtc,
+            loan.ReturnedAtUtc
+        );
+    }
 }

@@ -21,13 +21,6 @@ public interface ILoanRepository
         DateTime nowUtc,
         CancellationToken ct = default);
 
-    Task<IReadOnlyList<Loan>> GetActiveAsync(
-        CancellationToken ct = default);
-
-    Task<IReadOnlyList<Loan>> GetByBorrowerAsync(
-        string borrowerId,
-        CancellationToken ct = default);
-
     // Active loans pagination
     Task<IReadOnlyList<Loan>> GetActivePagedAsync(
         int pageNumber,

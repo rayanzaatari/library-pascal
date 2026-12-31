@@ -16,13 +16,6 @@ public interface ILoanService
     Task<IReadOnlyList<LoanListItem>> GetOverdueAsync(
         CancellationToken ct = default);
 
-    Task<IReadOnlyList<LoanListItem>> GetActiveAsync(
-        CancellationToken ct = default);
-
-    Task<IReadOnlyList<LoanListItem>> GetByBorrowerAsync(
-        string borrowerId,
-        CancellationToken ct = default);
-
     // Active loans pagination
     Task<IReadOnlyList<LoanListItem>> GetActivePagedAsync(
         int pageNumber,
