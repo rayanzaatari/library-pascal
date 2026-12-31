@@ -1,8 +1,33 @@
 ﻿@using LibrarySystem.Application.Loans
+@using System.Globalization
 @model IReadOnlyList<LoanListItem>
 
 @{
     ViewData["Title"] = L["Nav_MyLoans"];
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+
+    var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    string FormatDate(DateTime date)
+    {
+        var formatted = date.ToString(
+            isArabic ? "dd/MM/yyyy" : "d",
+            CultureInfo.CurrentCulture);
+
+        if (isArabic)
+        {
+            const string western = "0123456789";
+            const string arabic = "٠١٢٣٤٥٦٧٨٩";
+
+            for (int i = 0; i < western.Length; i++)
+            {
+                formatted = formatted.Replace(western[i], arabic[i]);
+            }
+        }
+
+        return formatted;
+    }
 }
 
 <h1>@L["Nav_MyLoans"]</h1>
@@ -33,15 +58,28 @@ else
                     <td>@loan.BookTitle</td>
 
                     <td>
-                        @loan.BorrowedAtUtc.ToString("yyyy-MM-dd")
+                        <span dir="ltr">
+                            @FormatDate(loan.BorrowedAtUtc)
+                        </span>
                     </td>
 
                     <td>
-                        @loan.DueAtUtc.ToString("yyyy-MM-dd")
+                        <span dir="ltr">
+                            @FormatDate(loan.DueAtUtc)
+                        </span>
                     </td>
 
                     <td>
-                        @(loan.ReturnedAtUtc?.ToString("yyyy-MM-dd") ?? "-")
+                        @if (loan.ReturnedAtUtc.HasValue)
+                        {
+                            <span dir="ltr">
+                                @FormatDate(loan.ReturnedAtUtc.Value)
+                            </span>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
                     </td>
 
                     <td>
@@ -62,4 +100,52 @@ else
             }
         </tbody>
     </table>
+}
+@if (totalPages > 1)
+{
+    <nav aria-label="@L["Pagination_Navigation"]">
+        <ul class="pagination justify-content-center mt-4">
+
+            <li class="page-item @(currentPage <= 1 ? "disabled" : "")">
+                @if (currentPage > 1)
+                {
+                    <a class="page-link"
+                       asp-action="Mine"
+                       asp-route-page="@(currentPage - 1)">
+                        @L["Pagination_Previous"]
+                    </a>
+                }
+                else
+                {
+                    <span class="page-link">
+                        @L["Pagination_Previous"]
+                    </span>
+                }
+            </li>
+
+            <li class="page-item disabled">
+                <span class="page-link">
+                    @L["Pagination_PageOf", currentPage, totalPages]
+                </span>
+            </li>
+
+            <li class="page-item @(currentPage >= totalPages ? "disabled" : "")">
+                @if (currentPage < totalPages)
+                {
+                    <a class="page-link"
+                       asp-action="Mine"
+                       asp-route-page="@(currentPage + 1)">
+                        @L["Pagination_Next"]
+                    </a>
+                }
+                else
+                {
+                    <span class="page-link">
+                        @L["Pagination_Next"]
+                    </span>
+                }
+            </li>
+
+        </ul>
+    </nav>
 }

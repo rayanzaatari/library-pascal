@@ -1,4 +1,5 @@
 ﻿using LibrarySystem.Application.Abstractions;
+using LibrarySystem.Domain.Common;
 using LibrarySystem.Domain.Entities;
 
 namespace LibrarySystem.Application.Stock;
@@ -6,7 +7,8 @@ namespace LibrarySystem.Application.Stock;
 public class StockService(
     IBookRepository books,
     IStockMovementRepository movements,
-    IUnitOfWork unitOfWork) : IStockService
+    IUnitOfWork unitOfWork,
+    TimeProvider timeProvider) : IStockService
 {
     public async Task AdjustStockAsync(
         int bookId,
@@ -34,10 +36,17 @@ public class StockService(
             quantity,
             reason,
             userId,
-            DateTime.UtcNow);
+            timeProvider.GetUtcNow().UtcDateTime);
 
         movements.Add(movement);
 
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (ConcurrencyConflictException)
+        {
+            throw new DomainException("Stock_ConcurrencyConflict");
+        }
     }
 }

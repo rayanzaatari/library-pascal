@@ -60,9 +60,6 @@
   <data name="Account_NoAccount" xml:space="preserve">
     <value>Pas de compte ?</value>
   </data>
-  <data name="Account_InvalidLogin" xml:space="preserve">
-    <value>E-mail ou mot de passe invalide.</value>
-  </data>
   <data name="Account_AccessDeniedTitle" xml:space="preserve">
     <value>Accès refusé</value>
   </data>
@@ -481,9 +478,6 @@
 	<data name="Loan_DueDate" xml:space="preserve">
   <value>Date de retour prévue</value>
 </data>
-	<data name="Common_Actions" xml:space="preserve">
-  <value>Actions</value>
-</data>
 	<data name="Loan_Return" xml:space="preserve">
   <value>Retourner</value>
 </data>
@@ -502,9 +496,7 @@
 	<data name="Loan_NoActive" xml:space="preserve">
   <value>Aucun emprunt en cours.</value>
 </data>
-	<data name="Nav_MyLoans" xml:space="preserve">
-  <value>Mes emprunts</value>
-</data>
+	
 	<data name="Loan_NoMyLoans" xml:space="preserve">
   <value>Vous n'avez aucun emprunt.</value>
 </data>
@@ -580,5 +572,56 @@
 </data>
 	<data name="Book_OpeningCopiesInvalid" xml:space="preserve">
   <value>Le stock initial ne peut pas être négatif.</value>
+</data>
+
+	<data name="Loan_InvalidDays" xml:space="preserve">
+  <value>La durée du prêt doit être supérieure à zéro jour.</value>
+</data>
+
+	<data name="Loan_NothingToReturn" xml:space="preserve">
+  <value>Il n'y a aucun exemplaire emprunté à retourner.</value>
+</data>
+	<data name="Book_NoBooksFound" xml:space="preserve">
+  <value>Aucun livre trouvé.</value>
+</data>
+	<data name="Stock_ConcurrencyConflict" xml:space="preserve">
+  <value>Le stock a été modifié par un autre utilisateur. Veuillez réessayer.</value>
+</data>
+	<data name="Book_ConcurrencyConflict" xml:space="preserve">
+  <value>Ce livre a été modifié par un autre utilisateur. Veuillez réessayer.</value>
+</data>
+	<data name="Book_InvalidAuthor" xml:space="preserve">
+  <value>L'auteur sélectionné n'existe pas.</value>
+</data>
+
+	<data name="Book_InvalidCategory" xml:space="preserve">
+  <value>La catégorie sélectionnée n'existe pas.</value>
+</data>
+	<data name="Pagination_Navigation" xml:space="preserve">
+  <value>Pagination</value>
+</data>
+	<data name="Pagination_Previous" xml:space="preserve">
+  <value>Précédent</value>
+</data>
+	<data name="Pagination_Next" xml:space="preserve">
+  <value>Suivant</value>
+</data>
+	<data name="Pagination_PageOf" xml:space="preserve">
+  <value>Page {0} sur {1}</value>
+</data>
+	<data name="Dashboard_Title" xml:space="preserve">
+  <value>Tableau de bord de la bibliothèque</value>
+</data>
+	<data name="Dashboard_TotalBooks" xml:space="preserve">
+  <value>Total des livres</value>
+</data>
+	<data name="Dashboard_AvailableCopies" xml:space="preserve">
+  <value>Exemplaires disponibles</value>
+</data>
+	<data name="Dashboard_ActiveLoans" xml:space="preserve">
+  <value>Emprunts actifs</value>
+</data>
+	<data name="Dashboard_OverdueLoans" xml:space="preserve">
+  <value>Emprunts en retard</value>
 </data>
 </root>
