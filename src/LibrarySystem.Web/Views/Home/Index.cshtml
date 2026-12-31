@@ -1,8 +1,93 @@
-﻿@{
+﻿@using System.Globalization
+
+@{
     ViewData["Title"] = L["Nav_Home"];
+
+    var isArabic =
+        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+
+    string FormatNumber(int number)
+    {
+        var formatted = number.ToString(CultureInfo.CurrentCulture);
+
+        if (isArabic)
+        {
+            const string western = "0123456789";
+            const string arabic = "٠١٢٣٤٥٦٧٨٩";
+
+            for (int i = 0; i < western.Length; i++)
+            {
+                formatted = formatted.Replace(western[i], arabic[i]);
+            }
+        }
+
+        return formatted;
+    }
 }
 
-<div class="text-center">
+<div class="text-center mb-4">
     <h1 class="display-4">@L["Home_Welcome"]</h1>
     <p>@L["Home_Intro"]</p>
+</div>
+
+<h2 class="mb-4">@L["Dashboard_Title"]</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    @L["Dashboard_TotalBooks"]
+                </h5>
+
+                <p class="display-5 text-primary">
+                    @FormatNumber((int)ViewBag.TotalBooks)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    @L["Dashboard_AvailableCopies"]
+                </h5>
+
+                <p class="display-5 text-success">
+                    @FormatNumber((int)ViewBag.AvailableCopies)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    @L["Dashboard_ActiveLoans"]
+                </h5>
+
+                <p class="display-5 text-info">
+                    @FormatNumber((int)ViewBag.ActiveLoans)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">
+                    @L["Dashboard_OverdueLoans"]
+                </h5>
+
+                <p class="display-5 text-danger">
+                    @FormatNumber((int)ViewBag.OverdueLoans)
+                </p>
+            </div>
+        </div>
+    </div>
+
 </div>

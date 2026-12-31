@@ -9,6 +9,9 @@ public class LoanService(
     IUnitOfWork unitOfWork,
     TimeProvider timeProvider) : ILoanService
 {
+    private const int MaxActiveLoans = 3;
+    private const int LoanDurationDays = 14;
+
     public async Task<Result> IssueAsync(
         int bookId,
         string borrowerId,
@@ -28,7 +31,7 @@ public class LoanService(
         var activeCount =
             await loans.CountActiveAsync(borrowerId, ct);
 
-        if (activeCount >= 3)
+        if (activeCount >= MaxActiveLoans)
             return Result.Fail("Loan_MaxActiveReached");
 
         var alreadyBorrowed =
@@ -44,7 +47,7 @@ public class LoanService(
             bookId,
             borrowerId,
             nowUtc,
-            14);
+            LoanDurationDays);
 
         book.CheckOut();
 
@@ -85,7 +88,14 @@ public class LoanService(
 
         book.CheckIn();
 
-        await unitOfWork.SaveChangesAsync(ct);
+        try
+        {
+            await unitOfWork.SaveChangesAsync(ct);
+        }
+        catch (ConcurrencyConflictException)
+        {
+            return Result.Fail("Loan_ConcurrencyConflict");
+        }
 
         return Result.Ok();
     }
@@ -97,46 +107,76 @@ public class LoanService(
 
         var overdueLoans = await loans.GetOverdueAsync(nowUtc, ct);
 
-        return overdueLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc
-        )).ToList();
+        return overdueLoans.Select(ToLoanListItem).ToList();
     }
 
-    public async Task<IReadOnlyList<LoanListItem>> GetActiveAsync(
+    // Active loans pagination
+    public async Task<IReadOnlyList<LoanListItem>> GetActivePagedAsync(
+        int pageNumber,
+        int pageSize,
         CancellationToken ct = default)
     {
-        var activeLoans = await loans.GetActiveAsync(ct);
+        var activeLoans = await loans.GetActivePagedAsync(
+            pageNumber, pageSize, ct);
 
-        return activeLoans.Select(loan => new LoanListItem(
-            loan.Id,
-            loan.BookId,
-            loan.Book.Title,
-            loan.BorrowerId,
-            loan.BorrowedAtUtc,
-            loan.DueAtUtc
-        )).ToList();
+        return activeLoans.Select(ToLoanListItem).ToList();
     }
 
-    public async Task<IReadOnlyList<LoanListItem>> GetByBorrowerAsync(
+    public Task<int> CountAllActiveAsync(
+        CancellationToken ct = default) =>
+        loans.CountAllActiveAsync(ct);
+
+    // Overdue loans pagination
+    public async Task<IReadOnlyList<LoanListItem>> GetOverduePagedAsync(
+        int pageNumber,
+        int pageSize,
+        CancellationToken ct = default)
+    {
+        var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
+
+        var overdueLoans = await loans.GetOverduePagedAsync(
+            nowUtc, pageNumber, pageSize, ct);
+
+        return overdueLoans.Select(ToLoanListItem).ToList();
+    }
+
+    public Task<int> CountOverdueAsync(
+        CancellationToken ct = default)
+    {
+        var nowUtc = timeProvider.GetUtcNow().UtcDateTime;
+
+        return loans.CountOverdueAsync(nowUtc, ct);
+    }
+
+    // Borrower history pagination
+    public async Task<IReadOnlyList<LoanListItem>> GetByBorrowerPagedAsync(
         string borrowerId,
+        int pageNumber,
+        int pageSize,
         CancellationToken ct = default)
     {
-        var borrowerLoans = await loans.GetByBorrowerAsync(
-            borrowerId, ct);
+        var borrowerLoans = await loans.GetByBorrowerPagedAsync(
+            borrowerId, pageNumber, pageSize, ct);
 
-        return borrowerLoans.Select(loan => new LoanListItem(
+        return borrowerLoans.Select(ToLoanListItem).ToList();
+    }
+
+    public Task<int> CountByBorrowerAsync(
+        string borrowerId,
+        CancellationToken ct = default) =>
+        loans.CountByBorrowerAsync(borrowerId, ct);
+
+    // Convert Loan entity to LoanListItem
+    private static LoanListItem ToLoanListItem(Loan loan)
+    {
+        return new LoanListItem(
             loan.Id,
             loan.BookId,
-            loan.Book.Title,
+            loan.Book?.Title ?? string.Empty,
             loan.BorrowerId,
             loan.BorrowedAtUtc,
             loan.DueAtUtc,
             loan.ReturnedAtUtc
-        )).ToList();
+        );
     }
 }
